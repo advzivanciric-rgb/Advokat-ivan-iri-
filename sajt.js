@@ -47,7 +47,7 @@
       if (!broj) return;
       const url = location.href.split('#')[0] + broj.getAttribute('href');
       const n = broj.dataset.pasus;
-      const navod = lat
+      const navod = rad.dataset.odluka ? `${rad.dataset.odluka}, ${lat ? 'pasus' : 'пасус'} ${n}, ${url}` : lat
         ? `Ž. Ćirić, „${rad.dataset.naslov}“, ${rad.dataset.godina}, pasus ${n}, ${url}`
         : `Ж. Ћирић, „${rad.dataset.naslov}“, ${rad.dataset.godina}, пасус ${n}, ${url}`;
       let ok = true;
@@ -58,4 +58,20 @@
       t = setTimeout(() => { obavest.hidden = true; }, ok ? 2500 : 12000);
     });
   }
+
+  // Mapa se učitava tek na klik, da Google ne dobija podatke o svakom posetiocu.
+  const mapa = document.querySelector('.mapa');
+  mapa?.querySelector('button').addEventListener('click', () => {
+    const okvir = document.createElement('iframe');
+    okvir.src = mapa.dataset.mapa;
+    okvir.title = 'Google Maps: Panta Mijailovića 1, Zlatibor';
+    okvir.referrerPolicy = 'no-referrer-when-downgrade';
+    okvir.allowFullscreen = true;
+    mapa.replaceChildren(okvir);
+  });
+
+  // Tom sa police otvara opis svoje oblasti.
+  const otvori = () => { const d = document.getElementById(location.hash.slice(1)); if (d?.tagName === 'DETAILS') { d.open = true; d.scrollIntoView({ block: 'center' }); } };
+  addEventListener('hashchange', otvori);
+  otvori();
 }
