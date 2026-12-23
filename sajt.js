@@ -55,7 +55,7 @@
   mapa?.querySelector('button').addEventListener('click', () => {
     const okvir = document.createElement('iframe');
     okvir.src = mapa.dataset.mapa;
-    okvir.title = 'Google Maps: Panta Mijailovića 1, Zlatibor';
+    okvir.title = 'Google Maps: Miladina Pećinara 3, Zlatibor';
     okvir.referrerPolicy = 'no-referrer-when-downgrade';
     okvir.allowFullscreen = true;
     mapa.replaceChildren(okvir);
