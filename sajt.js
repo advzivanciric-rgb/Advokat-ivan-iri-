@@ -10,7 +10,6 @@
   const trazi = $('trazi');
   if (trazi) {
     const stavke = [...document.querySelectorAll('.spisak li')].map((el) => ({ el, text: svedi(el.textContent) }));
-    const tomovi = [...document.querySelectorAll('[data-tom]')];
     const primeni = () => {
       const reci = svedi(trazi.value).split(/\s+/).filter(Boolean);
       let ima = 0;
@@ -22,18 +21,10 @@
         ima += da;
       }
       document.querySelector('.nema').hidden = ima > 0;
-      for (const t of tomovi) t.setAttribute('aria-pressed', String(t.dataset.tom === $('oblast').value));
     };
     const forma = document.querySelector('.filter');
     forma.addEventListener('input', primeni);
     forma.addEventListener('submit', (e) => e.preventDefault());
-    for (const t of tomovi) t.addEventListener('click', () => {
-      const isti = t.getAttribute('aria-pressed') === 'true';
-      forma.reset();
-      $('oblast').value = isti ? '' : t.dataset.tom;
-      primeni();
-      if (!isti) $('radovi').scrollIntoView();
-    });
     $('ponisti').addEventListener('click', () => { forma.reset(); primeni(); trazi.focus(); });
     primeni();
   }
@@ -69,9 +60,4 @@
     okvir.allowFullscreen = true;
     mapa.replaceChildren(okvir);
   });
-
-  // Tom sa police otvara opis svoje oblasti.
-  const otvori = () => { const d = document.getElementById(location.hash.slice(1)); if (d?.tagName === 'DETAILS') { d.open = true; d.scrollIntoView({ block: 'center' }); } };
-  addEventListener('hashchange', otvori);
-  otvori();
 }
