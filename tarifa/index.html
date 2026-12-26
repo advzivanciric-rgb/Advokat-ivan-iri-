@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Калкулатор адвокатске тарифе</title>
+<meta name="description" content="Калкулатор трошкова поступка по Адвокатској тарифи.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0b5d63">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e8eeee);--dim:light-dark(#555d63,#a3b0b2);--rule:light-dark(#cfd5d7,#2f3c3f);--main:light-dark(#0b5d63,#0f4b50);--soft:light-dark(#eaf2f2,#142326);--link:light-dark(#0b5d63,#7fd0d4);--warn:light-dark(#a3260f,#ff9c85)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Georgia,serif;line-height:1.1;margin:0}
+h1{font-size:clamp(28px,4.5vw,42px);font-weight:600}h2{font-size:22px;margin-bottom:14px}
+label{display:block;font-size:14px;color:var(--dim)}
+input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+input:not([type=checkbox]),select{width:100%;height:44px;padding:0 10px;margin-top:4px;background:var(--bg);border:1px solid var(--rule);border-radius:4px}
+input[type=checkbox]{width:20px;height:20px;accent-color:#0b5d63;flex:none}
+button{min-height:44px;padding:0 16px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);cursor:pointer}
+button.p{background:#0b5d63;border-color:#0b5d63;color:#fff;font-weight:600}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.n{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--main);color:#fff;padding-block:28px}
+header .w{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+header p{margin:8px 0 0;font-size:15px}
+#big{font:600 clamp(30px,5vw,46px)/1.05 Georgia,serif;white-space:nowrap}
+</style>
+<header><div class="w">
+<div><h1>Калкулатор адвокатске тарифе</h1><p>„Службени гласник РС“, бр. 43/2023 и 56/2025</p></div>
+<div><div>Укупно, динара</div><div id="big" class="n">0,00</div></div>
+</div></header>
+<style>
+.files{padding-block:14px;border-bottom:1px solid var(--rule)}.files .w{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.files label{flex:1 1 220px}#pr{display:none}
+@media print{body>*:not(#pr){display:none!important}#pr{display:block;color:#000;background:#fff;font:12pt/1.4 "Times New Roman",serif}#pr p{margin:0 0 6pt;text-indent:1.25cm;text-align:justify}}
+</style>
+<section class="files"><div class="w">
+<label>Ознака предмета<input id="name" autocomplete="off"></label><button class="p" id="keep">Сачувај</button>
+<label>Сачувани обрачуни<select id="list"></select></label><button id="open">Отвори</button><button id="del">Обриши</button>
+<span id="fm" role="status"></span></div></section>
+
+<style>
+.set{background:var(--soft);padding-block:22px}
+.g{display:grid;gap:14px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.g>*{grid-column:span 2}.g>.wide{grid-column:span 4}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink);font-size:15px}
+[hidden]{display:none!important}
+@media(max-width:640px){.g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.g>*{grid-column:span 1}.g>.wide{grid-column:span 2}}
+#info{margin:14px 0 0;font-size:15px}
+</style>
+<section class="set"><div class="w">
+<div class="g">
+<label class="wide">Поступак<select id="proc"></select></label>
+<label id="lval">Вредност спора, динара<input id="val" inputmode="decimal"></label>
+<label id="lpct">Начин обрачуна<select id="pct"><option value="p">Проценат од вредности</option><option value="t">По Тарифном броју 13</option></select></label>
+<label id="lpc2">Проценат (највише 2,5)<input id="pcv" inputmode="decimal"></label>
+<label>Број странака које заступаш<input id="par" type="number" min="1" max="50"></label>
+<label>Вредност поена, динара<input id="pv" inputmode="decimal"></label>
+</div>
+<p id="info"></p>
+</div></section>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;padding-block:28px 48px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.add{display:flex;gap:10px;flex-wrap:wrap}.add select{flex:1 1 260px;margin:0;width:auto}
+.r{border-top:1px solid var(--rule);padding:14px 0}
+.r .t{display:flex;gap:12px;align-items:center}.r .t input{margin:0;font-weight:500}
+.r .a{white-space:nowrap;font-weight:600;min-width:104px;text-align:right}
+.r .f{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;margin-top:8px}
+.r .f label{width:92px;font-size:13px}.r .f label.d{width:120px}.r .f .chk{width:auto;font-size:14px}
+.r .f button{margin-left:auto;color:var(--warn)}
+.r .e{color:var(--dim);font-size:13px;margin-top:6px}.r .e.bad{color:var(--warn)}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.note{font-size:14px;color:var(--dim)}
+</style>
+<main class="w">
+<section>
+<h2>Радње и трошкови</h2>
+<p class="note" id="ex">Приказан је измишљен пример. Кликни на „Нови обрачун“ за свој предмет.</p>
+<div class="add"><select id="act" aria-label="Радња коју додајеш"></select><button class="p" id="addb">Додај</button></div>
+<div id="rows" style="margin-top:16px"></div>
+<div class="act"><button id="new">Нови обрачун</button><button id="undo">Поништи последњу измену</button></div>
+</section>
+
+<style>
+aside{align-self:start;position:sticky;top:16px}@media(max-width:900px){aside{position:static}}
+dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;margin:0 0 16px}dd{margin:0;text-align:right}
+dl .s{font-weight:600;border-top:2px solid var(--ink);padding-top:8px}
+#out{width:100%;min-height:330px;padding:14px;margin:12px 0;border:1px solid var(--rule);border-radius:4px;background:var(--bg);font:16px/1.5 "Times New Roman",Tinos,serif;resize:vertical}
+</style>
+<aside>
+<h2>Збир</h2>
+<dl class="n" id="sum"></dl>
+<label class="chk"><input type="checkbox" id="pau">Паушални трошкови од 2% награде (члан 9)</label>
+<label class="chk"><input type="checkbox" id="pdv">Адвокат је у систему ПДВ, додај 20% (без такси и издатака)</label>
+<h2 style="margin-top:22px">Текст за копирање</h2>
+<div class="g">
+<label class="wide">Врста текста<select id="kind"><option value="z">Захтев суду за накнаду трошкова</option><option value="o">Обрачун за странку, уз приказ Тарифе</option></select></label>
+<label id="lwho">Подносилац<select id="who"><option>Тужилац</option><option>Тужена страна</option><option>Предлагач</option><option>Противник предлагача</option><option>Извршни поверилац</option><option>Извршни дужник</option><option>Подносилац жалбе</option><option>Окривљени</option><option>Странка</option></select></label>
+</div>
+<textarea id="out" readonly aria-label="Текст за копирање"></textarea>
+<div class="act" style="margin-top:0"><button class="p" id="word">Преузми Word</button><button id="copy">Копирај текст</button><button id="print">Штампај или PDF</button></div> <span id="msg" role="status"></span>
+</aside>
+</main>
+
+<style>.how{background:var(--soft);padding-block:28px}.how ul{columns:2 320px;column-gap:40px;padding-left:20px;margin:0}.how li{break-inside:avoid;margin-bottom:10px;font-size:15px}</style>
+<section class="how"><div class="w"><h2>Како рачуна</h2><ul>
+<li>Рочиште: пуна награда за поднесак и још 100 поена за сваки започети сат од заказаног времена. Неодржано рочиште: 50% и започети сат.</li>
+<li>Правни лек и одговор на њега: двострука награда за поднесак којим се покреће поступак.</li>
+<li>Свака следећа странка и сваки следећи захтев у истом поднеску: по 50%. Увећања се сабирају и рачунају од основне награде, а не једно на друго. Накнада по сату се не увећава због броја странака.</li>
+<li>Рад ноћу, викендом и државним празником: 50% више (члан 4), само по позиву странке, суда или органа.</li>
+<li>Преко 667.000 поена вредности рачуна се сваки започети износ, како пише у Тарифи. Табеларни приказ Коморе ту даје до 70 динара мање по поднеску.</li>
+<li>У кривичном поступку, за заступање оштећеног на радњама рачуна се 50%, а за његове поднеске пуна награда.</li>
+<li>Судску таксу, вештачење и друге издатке уносиш сам, јер нису део Тарифе.</li>
+<li>Суд досуђује само трошкове потребне за вођење парнице, по Тарифи која важи када одлучује (члан 11). Провери вредност поена пре предаје.</li>
+</ul></div></section>
+
+<div id="pr"></div>
+<script>
+/*LOGIC*/
+const T13=[[1000,200],[17000,300],[33500,375],[67000,550],[134000,750],[267000,1000],[534000,1250],[667000,1500]];
+function t13(p){for(const[u,n]of T13)if(p<=u)return n;const c=x=>Math.ceil(x-1e-9);
+ let n=1500+c((Math.min(p,2700000)-667000)/10000);
+ if(p>2700000)n+=c((Math.min(p,6700000)-2700000)/30000);
+ if(p>6700000)n+=Math.min(1000,c((p-6700000)/150000));return n}
+// b: 'v' = по вредности; број = поени. n: [поднесак, рочиште, правни лек]
+const L14=[['Сметање државине',550],['Право службености',750],['Стамбени односи (отказ закупа, исељење)',750],['Развод, поништај, постојање брака',550],['Утврђење и оспоравање материнства или очинства',850],['Вршење родитељског права и лични односи са дететом',550],['Законско издржавање',300],['Радни спор (отказ, премештај)',550],['Интелектуална својина',1500],['Узбуњивачи, дискриминација, злостављање на раду',550],['Насиље у породици',600]];
+const K='Процењиво, према вредности';
+const G=[
+['Парнични поступак',[13,15,16],[[K,'v'],...L14.map(x=>[...x,[14,15,16]])]],
+['Извршни поступак',[18,19,20],[[K,'v'],...L14.map(x=>['Непроцењиво: '+x[0].toLowerCase(),x[1]])]],
+['Ванпарнични поступак',[22,24,25],[['Процењиво (заоставштина, деоба, уређење међе), према вредности','v'],...[['Лична стања',550],['Породични односи',550],['Имовински односи, непроцењиво (исправе, завештања)',1000],['Остали ванпарнични поступци',1000]].map(x=>[...x,[23,24,25]])]],
+['Катастар непокретности',[27,29,30],[[K,'v'],['Непроцењиво',550,[28,29,30]]]],
+['Уставни суд',[58,59,0],[['Поступак пред Уставним судом (уставна жалба)',1500]]],
+['Управни поступак',[37,39,40],[[K,'v'],...[['Порески, царински, органи МУП',1000],['Планирање и изградња, Породични закон',550],['Инспекцијски органи',850],['Остали управни поступци',550]].map(x=>[...x,[38,39,40]])]],
+['Управни спор',[43,45,46],[[K,'v'],...[['Акт пореског, царинског или полицијског органа',1000],['Акт по Закону о планирању и изградњи или инспекције',850],['Акт по Породичном закону и остали',550]].map(x=>[...x,[44,45,46]])]],
+['Стечај и ликвидација',[32,34,35],[[K,'v'],['Непроцењиво',850,[33,34,35]]]],
+['Регистри (АПР, суд)',[48,50,51],[[K,'v'],['Непроцењиво',550,[49,50,51]]]],
+['Пред послодавцем или привредним друштвом',[53,55,56],[[K,'v'],['Непроцењиво',550,[54,55,56]]]],
+['Кривични поступак',[4,3,5],[['Запрећена казна до 3 године',600],['Преко 3 до 5 година',750],['Преко 5 до 10 година',1000],['Преко 10 до 15 година',1500],['Преко 15 година',2000],['40 година, 30 до 40 година, доживотни затвор',2500]]],
+['Прекршаји и привредни преступи',[9,10,11],[['Привредни преступ',1000],['Јавни приходи, царине, девизе, животна средина, промет',850],['Прекршаји у осталим областима',700],['Захтев за судско одлучивање',550],['Пред полицијским органом',600],['Суд части при Привредној комори',550]]],
+['Арбитража, мирно решавање, медијација',[66,68,0],[[K,'v'],['Непроцењиво',850,[67,68,0]]]],
+['Међународни суд и арбитража',[61,63,64],[[K,'v'],['Непроцењиво',1500,[62,63,64]]]],
+['Остали поступци',[70,72,73],[[K,'v'],...[['Привредно друштво',550],['Државни орган',650],['Основни суд',750],['Привредни суд',850],['Виши суд',1000],['Управни суд',1200],['Уставни суд',1500]].map(x=>[...x,[71,72,73]])]],
+['Састављање исправа',[75,0,0],[['Уговор или изјава воље, процењиво','u'],...[['Ортачки уговор',1000],['Уговор о коришћењу заједничке ствари',750],['Уговор о послузи',550],['Трговинско заступање или посредовање',850],['Генерални уговор',1000],['Предуговор',750],['Остали уговори',650],['Завештање',650],['Пуномоћје',450],['Остале изјаве',375]].map(x=>[...x,[76,0,0]]),...[['Статут или оснивачки акт',1000],['Остали општи акти правних лица',850],['Општи акт државног органа или самоуправе',1250],['Појединачни акт правног лица',650],['Појединачни акт државног органа или самоуправе',750]].map(x=>[...x,[77,0,0]])]]
+];
+const P=G.flatMap(([g,n,l],i)=>l.map(([t,b,m],j)=>({id:i+'-'+j,g,t,b,n:m||n,kr:g[0]=='К'&&g[1]=='р',st:g.startsWith('Стечај'),is:g.startsWith('Састав')})));
+// m: множилац; k: 0 поднесак,1 рочиште,2 лек (тарифни број из поступка); h: поена по сату; x: увећања за странке; z: захтеви
+const A={
+tu:{t:'Тужба, предлог или други поднесак којим се покреће поступак',d:'састав тужбе',m:1,k:0,x:1,z:1},
+ob:{t:'Одговор на тужбу или образложени поднесак',d:'састав образложеног поднеска',m:1,k:0,x:1,z:1},
+os:{t:'Остали поднесци и обрасци (50%)',d:'састав поднеска',m:.5,k:0,x:1,z:1},
+ro:{t:'Рочиште, одржано (и увиђај, вештачење)',d:'заступање на одржаном рочишту',m:1,k:1,h:100,x:1},
+rn:{t:'Рочиште, неодржано (50%)',d:'приступ на неодржано рочиште',m:.5,k:1,h:100,x:1},
+pl:{t:'Правни лек или одговор на правни лек (двоструко)',d:'састав жалбе',m:2,k:2,x:1,z:1},
+so:{t:'Одговор на правни лек у стечају (50% од награде за лек)',d:'састав одговора на жалбу',m:1,k:2,x:1,z:1,st:1},
+kn:{t:'Друга и свака наредна радња истог дана пред истим органом (50%)',d:'присуствовање наредној процесној радњи истог дана',m:.5,tb:2,x:1,kr:1},
+kz:{t:'Жалба по једнострукој награди (притвор, трошкови, жалба оштећеног, одговор на жалбу)',d:'састав жалбе',m:1,k:2,x:1,kr:1},
+kr:{t:'Разговор са окривљеним лишеним слободе',d:'разговор са окривљеним',m:1,tb:6,x:1,kr:1},
+kp:{t:'Приступ ради пријема решења о задржавању (50%)',d:'приступ ради пријема решења о задржавању',m:.5,tb:2,h:100,x:1,kr:1},
+ko:{t:'Заступање оштећеног на одржаној радњи (50%)',d:'заступање оштећеног',m:.5,tb:8,h:100,x:1,kr:1},
+is:{t:'Састављање исправе',d:'састав исправе',m:1,k:0,is:1},
+sp:{t:'Разматрање списа (50%)',d:'разматрање списа',m:.5,tb:80},
+iz:{t:'Извод, препис, правноснажност, извршност (30%)',d:'прибављање извода',m:.3,tb:80},
+ap:{t:'Прибављање апостила (50%)',d:'прибављање апостила',m:.5,tb:80},
+kt:{t:'Подаци катастра из проширене базе, по делу парцеле или објекту',d:'прибављање података катастра',p:50,tb:80},
+op:{t:'Опомена или допис противној страни са захтевом (50%)',d:'састав опомене',m:.5,tb:81},
+do:{t:'Остали дописи',d:'састав дописа',p:100,tb:81},
+sa:{t:'Правни савет или мишљење',d:'правни савет',m:1,tb:78,w:'Не наплаћује се ако заступаш странку у том поступку или је уговорен паушал.'},
+kf:{t:'Састанак или конференција, по започетом сату',d:'присуствовање састанку',p:0,h:300,tb:79,w:'Не наплаћује се ако је уговорен паушал.'},
+od:{t:'Одсуство из канцеларије, по започетом сату',d:'одсуствовање из канцеларије',p:0,h:100,tb:'чл. 9',mx:10,c:1},
+au:{t:'Превоз сопственим возилом (30% цене бензина по километру)',d:'превоз сопственим возилом',tb:'чл. 9',c:1,car:1},
+tx:{t:'Судска такса',d:'судску таксу',c:1,free:1},
+vj:{t:'Вештачење',d:'трошкове вештачења',c:1,free:1},
+dr:{t:'Други трошак',d:'друге трошкове',c:1,free:1}};
+const ok=(k,p)=>{const a=A[k];if(a.kr)return p.kr;if(a.st)return p.st;if(a.is)return p.is;if(p.is&&a.m)return false;if('k'in a)return !!p.n[a.k];return true};
+const num=s=>{s=String(s??'').trim().replace(/\s/g,'');s=s.includes(',')?s.replace(/\./g,'').replace(',','.'):/^\d{1,3}(\.\d{3})+$/.test(s)?s.replace(/\./g,''):s;const n=parseFloat(s);return n>0?n:0};
+const base=(p,S)=>{const pv=num(S.pv)||50,v=num(S.val);if(p.b=='v')return v?t13(v/pv)*pv:0;
+ if(p.b=='u')return v?Math.max(550*pv,S.pct=='p'?v*Math.min(2.5,num(S.pcv))/100:t13(v/pv)*pv):0;return p.b*pv};
+const R=x=>Math.round((x+1e-9)*100)/100;
+function calc(r,p,S){const a=A[r.k],pv=num(S.pv)||50,q=Math.max(1,parseInt(r.q)||1);
+ if(!ok(r.k,p))return{one:0,sum:0,bad:1,q};
+ if(a.free)return{one:num(r.am),sum:R(num(r.am)*q),q};
+ if(a.car){const o=R(num(r.km)*num(r.fu)*.3+num(r.am));return{one:o,sum:R(o*q),q}}
+ const f='p'in a?a.p*pv:base(p,S)*a.m,h=a.h?Math.min(a.mx||99,Math.max(1,Math.ceil(parseFloat(r.h)||1)))*a.h*pv:0;
+ const u=(a.x?.5*(Math.max(1,parseInt(S.par)||1)-1):0)+(a.z?.5*(Math.max(1,parseInt(r.z)||1)-1):0),n=r.n&&!a.c?.5:0;
+ const one=R(f*(1+u+n)+h*(1+n));return{one,sum:R(one*q),q,u,n,h,f}}
+function total(S){const p=P.find(x=>x.id==S.proc)||P[0],c=S.rows.map(r=>calc(r,p,S));let fee=0,exp=0,own=0;
+ S.rows.forEach((r,i)=>{if(!A[r.k].c)fee+=c[i].sum;else{exp+=c[i].sum;if(!A[r.k].free)own+=c[i].sum}});const pau=S.pau?R(fee*.02):0,pdv=S.pdv?R((fee+pau+own)*.2):0;
+ return{p,c,fee:R(fee),exp:R(exp),pau,pdv,all:R(fee+exp+pau+pdv)}}
+/*END*/
+{
+const $=i=>document.getElementById(i),KEY='tarifa-v1',fmt=n=>n.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const blank=()=>({proc:'0-0',val:'',pct:'p',pcv:'2,5',par:1,pv:'50',pau:false,pdv:false,kind:'z',who:'Тужилац',ex:false,rows:[]});
+const demo=()=>({...blank(),val:'1.200.000',ex:true,rows:[{k:'tu',d:A.tu.d,q:1,z:1},{k:'ob',d:A.ob.d,q:2,z:1},{k:'ro',d:A.ro.d,q:3,h:1},{k:'rn',d:A.rn.d,q:1,h:1},{k:'pl',d:A.pl.d,q:1,z:1}]});
+let S=demo(),past=[];
+const flds=['proc','val','pct','pcv','par','pv','kind','who'],save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const mark=()=>{past.push(JSON.stringify(S));if(past.length>40)past.shift()};
+$('proc').innerHTML=G.map(([g],i)=>`<optgroup label="${g}">${P.filter(p=>p.id.startsWith(i+'-')).map(p=>`<option value="${p.id}">${g}: ${p.t}</option>`).join('')}</optgroup>`).join('');
+function acts(){const p=P.find(x=>x.id==S.proc),o=$('act').value;$('act').innerHTML=Object.keys(A).filter(k=>ok(k,p)).map(k=>`<option value="${k}">${A[k].t}</option>`).join('');if(o&&ok(o,p))$('act').value=o}
+function rows(){$('rows').innerHTML=S.rows.map((r,i)=>{const a=A[r.k],f=(n,l,c='')=>`<label class="${c}">${l}<input id="${n}${i}" data-i="${i}" data-f="${n}" ${/^(am|km|fu)$/.test(n)?'inputmode="decimal"':'type="number" min="1"'} value="${esc(r[n]??(n=='am'||n=='km'||n=='fu'?'':1))}"></label>`;
+ return `<div class="r"><div class="t"><input id="d${i}" data-i="${i}" data-f="d" value="${esc(r.d)}" aria-label="Опис"><span class="a n" id="s${i}"></span></div><div class="f">${f('q','Количина')}${a.h?f('h',r.k=='od'?'Сати, до 10':'Започ. сати'):''}${a.z?f('z','Захтева'):''}${a.car?f('km','Километара')+f('fu','Бензин, дин/л','d')+f('am','Путарина','d'):''}${a.free?f('am','Износ, дин','d'):''}${a.c||a.free?'':`<label class="chk"><input type="checkbox" id="n${i}" data-i="${i}" data-f="n" ${r.n?'checked':''}>Ноћ, викенд, празник</label>`}<button data-x="${i}" aria-label="Уклони: ${esc(r.d)}">Уклони</button></div><div class="e" id="e${i}"></div></div>`}).join('')||'<p>Још нема радњи. Изабери радњу изнад и кликни на „Додај“.</p>'}
+const tb=(a,p)=>a.tb?(typeof a.tb=='number'?'Тарифни број '+a.tb:'члан 9. Тарифе'):'k'in a?'Тарифни број '+p.n[a.k]:'';
+function show(){const T=total(S),p=T.p,b=base(p,S),v=p.b=='v'||p.b=='u';
+ $('lval').hidden=!v;$('lpct').hidden=p.b!='u';$('lpc2').hidden=p.b!='u'||S.pct!='p';$('lval').firstChild.data=p.b=='u'?'Тржишна вредност, динара':'Вредност, динара';
+ $('info').textContent=v&&!num(S.val)?'Унеси вредност да би се награда израчунала.':(p.is?'Награда за исправу: ':'Основна награда за поднесак: ')+fmt(b)+' динара';
+ $('ex').hidden=!S.ex;$('big').textContent=fmt(T.all);
+ S.rows.forEach((r,i)=>{const c=T.c[i],a=A[r.k];$('s'+i).textContent=fmt(c.sum);const e=$('e'+i);e.className='e'+(c.bad?' bad':'');
+ e.textContent=c.bad?'Ова радња не постоји у изабраном поступку и није урачуната.':[tb(a,p),c.q>1?c.q+' × '+fmt(c.one):'',c.u?'увећање '+c.u*100+'% (странке и захтеви)':'',c.n?'увећање 50% (члан 4)':'',a.w||''].filter(Boolean).join(' · ')});
+ $('sum').innerHTML=[['Награда',T.fee],['Паушални трошкови',T.pau],['Таксе, превоз и остали трошкови',T.exp],['ПДВ',T.pdv]].filter((x,i)=>!i||x[1]).map(x=>`<dt>${x[0]}</dt><dd>${fmt(x[1])}</dd>`).join('')+`<dt class="s">Укупно, динара</dt><dd class="s">${fmt(T.all)}</dd>`;
+ $('lwho').hidden=S.kind!='z';
+ const z=S.kind=='z',li=S.rows.map((r,i)=>[r,T.c[i]]).filter(x=>x[1].sum>0).map(([r,c])=>`– за ${r.d||'радњу'}${!z&&tb(A[r.k],p)?' ('+tb(A[r.k],p)+')':''}${c.q>1?`, ${c.q} × ${fmt(c.one)} динара,`:''} износ од ${fmt(c.sum)} динара`);
+ if(T.pau)li.push(`– за паушалне трошкове поштанских, телефонских и сличних услуга износ од ${fmt(T.pau)} динара`);if(T.pdv)li.push(`– за порез на додату вредност износ од ${fmt(T.pdv)} динара`);
+ $('out').value=!li.length?'':(z?`${S.who} опредељује захтев за накнаду трошкова поступка према Тарифи о наградама и накнадама трошкова за рад адвоката („Службени гласник РС“, бр. 43/2023 и 56/2025), и то:`:`Обрачун награде и трошкова према Тарифи о наградама и накнадама трошкова за рад адвоката („Службени гласник РС“, бр. 43/2023 и 56/2025), вредност поена ${fmt(num(S.pv)||50)} динара:`)+'\n'+li.join(',\n')+(z?`,\nшто укупно износи ${fmt(T.all)} динара.`:`.\nУкупно за уплату: ${fmt(T.all)} динара.`);
+ $('undo').disabled=!past.length;save()}
+function all(){flds.forEach(f=>$(f).value=S[f]);$('pau').checked=S.pau;$('pdv').checked=S.pdv;acts();rows();show()}
+flds.forEach(f=>$(f).addEventListener('input',e=>{if(e.target.tagName=='SELECT')mark();S[f]=e.target.value;if(f=='proc')acts();show()}));
+$('val').addEventListener('blur',()=>{const n=num(S.val);if(n){S.val=n.toLocaleString('de-DE',{maximumFractionDigits:2});$('val').value=S.val;save()}});
+for(const f of['pau','pdv'])$(f).addEventListener('change',e=>{mark();S[f]=e.target.checked;show()});
+$('rows').addEventListener('focusin',e=>{if(e.target.dataset.f)mark()});
+$('rows').addEventListener('input',e=>{const{i,f}=e.target.dataset;if(!f)return;S.rows[i][f]=f=='n'?e.target.checked:e.target.value;show()});
+$('rows').addEventListener('click',e=>{const x=e.target.dataset.x;if(x===undefined)return;mark();S.rows.splice(+x,1);rows();show()});
+$('addb').addEventListener('click',()=>{const k=$('act').value;mark();S.rows.push({k,d:A[k].d,q:1,h:1,z:1});rows();show();$('d'+(S.rows.length-1)).focus()});
+$('new').addEventListener('click',()=>{mark();S={...blank(),pv:S.pv,pdv:S.pdv};$('name').value='';all();$('val').focus()});
+$('undo').addEventListener('click',()=>{const now=JSON.stringify(S);let p;while(past.length&&(p=past.pop())===now);if(p&&p!==now)S=JSON.parse(p);all()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').value);$('msg').textContent='Копирано.'}catch{$('out').focus();$('out').select();$('msg').textContent='Текст је означен, притисни Ctrl+C.'}});
+
+const LK='tarifa-lista',lst=()=>{try{return JSON.parse(localStorage.getItem(LK))||{}}catch{return{}}},say=t=>$('fm').textContent=t;
+const put=o=>{try{localStorage.setItem(LK,JSON.stringify(o));return true}catch{say('Прегледач не дозвољава чување.');return false}};
+const draw=n=>{const k=Object.keys(lst()).sort((a,b)=>a.localeCompare(b,'sr'));$('list').innerHTML=k.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')||'<option value="">Нема сачуваних</option>';if(n)$('list').value=n;$('open').disabled=$('del').disabled=!k.length};
+let sure='';
+$('keep').addEventListener('click',()=>{const n=$('name').value.trim();if(!n){say('Упиши ознаку предмета.');$('name').focus();return}const o=lst();if(n in o&&S.name!==n&&sure!==n){sure=n;say('Обрачун са том ознаком већ постоји. Кликни још једном да га замениш.');return}sure='';S.name=n;S.ex=false;o[n]=S;if(put(o)){draw(n);show();say('Сачувано.')}});
+$('open').addEventListener('click',()=>{const o=lst()[$('list').value];if(!o)return;mark();S={...blank(),...o};$('name').value=S.name||'';all();say('Отворено.')});
+let dl='';
+$('del').addEventListener('click',()=>{const n=$('list').value,o=lst();if(!(n in o))return;if(dl!==n){dl=n;say('Кликни још једном да трајно обришеш: '+n);return}dl='';delete o[n];if(put(o)){draw();say('Обрисано.')}});
+// Word: најмањи исправан .docx, Times New Roman 12, увучени пасуси
+const crcT=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^n>>>1:n>>>1;return n>>>0});
+const crc=b=>{let c=-1;for(const x of b)c=crcT[(c^x)&255]^c>>>8;return(c^-1)>>>0};
+function zip(files){const e=new TextEncoder,out=[],cen=[];let off=0,cs=0;const H=(sig,f)=>{const b=new Uint8Array(f.reduce((a,[n])=>a+n,4)),v=new DataView(b.buffer);v.setUint32(0,sig,true);let p=4;for(const[n,x]of f){n==4?v.setUint32(p,x,true):v.setUint16(p,x,true);p+=n}return b};
+ for(const[n,t]of files){const N=e.encode(n),D=e.encode(t),c=crc(D),com=[[2,20],[2,0],[2,0],[2,0],[2,33],[4,c],[4,D.length],[4,D.length],[2,N.length],[2,0]];
+  const h=H(0x04034b50,com);out.push(h,N,D);const q=H(0x02014b50,[[2,20],...com,[2,0],[2,0],[2,0],[4,0],[4,off]]);cen.push(q,N);cs+=q.length+N.length;off+=h.length+N.length+D.length}
+ return new Blob([...out,...cen,H(0x06054b50,[[2,0],[2,0],[2,files.length],[2,files.length],[4,cs],[4,off],[2,0]])],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+function docx(txt){const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"',rp='<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="sr-Cyrl-RS"/></w:rPr>';
+ const ps=txt.split('\n').map(l=>`<w:p><w:pPr><w:spacing w:after="120"/><w:ind w:firstLine="709"/><w:jc w:val="both"/></w:pPr><w:r>${rp}<w:t xml:space="preserve">${esc(l)}</w:t></w:r></w:p>`).join('');
+ return zip([['[Content_Types].xml',X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+ ['_rels/.rels',X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+ ['word/document.xml',X+`<w:document ${W}><w:body>${ps}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1417" w:right="1417" w:bottom="1417" w:left="1417" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr></w:body></w:document>`]])}
+$('word').addEventListener('click',()=>{if(!$('out').value){$('msg').textContent='Прво додај радње.';return}const a=document.createElement('a');a.href=URL.createObjectURL(docx($('out').value));a.download=((S.kind=='z'?'Трошковник ':'Обрачун ')+(S.name||'')).trim().replace(/[^\p{L}\p{N} ._-]/gu,'-')+'.docx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('msg').textContent='Word је преузет.'});
+$('print').addEventListener('click',()=>{$('pr').innerHTML=$('out').value.split('\n').map(l=>`<p>${esc(l)}</p>`).join('');print()});
+draw();
+if(location.protocol=='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const start=d=>{let o=d;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o&&Array.isArray(o.rows)){S={...blank(),...o,rows:o.rows.filter(r=>A[r.k])};if(!P.some(p=>p.id==S.proc))S.proc='0-0'}$('name').value=S.name||'';all()};
+start();
+}
+</script>
+</body>
+</html>
