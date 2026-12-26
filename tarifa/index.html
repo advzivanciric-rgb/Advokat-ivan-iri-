@@ -36,17 +36,18 @@ header p{margin:8px 0 0;font-size:15px}
 #big{font:600 clamp(30px,5vw,46px)/1.05 Georgia,serif;white-space:nowrap}
 </style>
 <header><div class="w">
-<div><h1>Калкулатор адвокатске тарифе</h1><p>„Службени гласник РС“, бр. 43/2023 и 56/2025</p></div>
+<div><p style="margin:0 0 12px"><a href="../" style="color:#fff">Адвокат Живан Ћирић, почетна страна</a></p><h1>Калкулатор адвокатске тарифе</h1><p>„Службени гласник РС“, бр. 43/2023 и 56/2025</p></div>
 <div><div>Укупно, динара</div><div id="big" class="n">0,00</div></div>
 </div></header>
+<p class="w" style="margin-block:14px"><strong>Обрачун је информативан</strong> и није понуда ни правни савет. Подаци остају само у Вашем прегледачу.</p>
 <style>
 .files{padding-block:14px;border-bottom:1px solid var(--rule)}.files .w{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
 .files label{flex:1 1 220px}#pr{display:none}
 @media print{body>*:not(#pr){display:none!important}#pr{display:block;color:#000;background:#fff;font:12pt/1.4 "Times New Roman",serif}#pr p{margin:0 0 6pt;text-indent:1.25cm;text-align:justify}}
 </style>
 <section class="files"><div class="w">
-<label>Ознака предмета<input id="name" autocomplete="off"></label><button class="p" id="keep">Сачувај</button>
-<label>Сачувани обрачуни<select id="list"></select></label><button id="open">Отвори</button><button id="del">Обриши</button>
+<label>Ознака предмета<input id="name" autocomplete="off"></label><button class="p" id="keep">Сачувајте</button>
+<label>Сачувани обрачуни<select id="list"></select></label><button id="open">Отворите</button><button id="del">Обришите</button>
 <span id="fm" role="status"></span></div></section>
 
 <style>
@@ -64,7 +65,7 @@ header p{margin:8px 0 0;font-size:15px}
 <label id="lval">Вредност спора, динара<input id="val" inputmode="decimal"></label>
 <label id="lpct">Начин обрачуна<select id="pct"><option value="p">Проценат од вредности</option><option value="t">По Тарифном броју 13</option></select></label>
 <label id="lpc2">Проценат (највише 2,5)<input id="pcv" inputmode="decimal"></label>
-<label>Број странака које заступаш<input id="par" type="number" min="1" max="50"></label>
+<label>Број странака које заступате<input id="par" type="number" min="1" max="50"></label>
 <label>Вредност поена, динара<input id="pv" inputmode="decimal"></label>
 </div>
 <p id="info"></p>
@@ -87,10 +88,10 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;
 <main class="w">
 <section>
 <h2>Радње и трошкови</h2>
-<p class="note" id="ex">Приказан је измишљен пример. Кликни на „Нови обрачун“ за свој предмет.</p>
-<div class="add"><select id="act" aria-label="Радња коју додајеш"></select><button class="p" id="addb">Додај</button></div>
+<p class="note" id="ex">Приказан је измишљен пример. Кликните на „Нови обрачун“ за свој предмет.</p>
+<div class="add"><select id="act" aria-label="Радња коју додајете"></select><button class="p" id="addb">Додајте</button></div>
 <div id="rows" style="margin-top:16px"></div>
-<div class="act"><button id="new">Нови обрачун</button><button id="undo">Поништи последњу измену</button></div>
+<div class="act"><button id="new">Нови обрачун</button><button id="undo">Поништите последњу измену</button></div>
 </section>
 
 <style>
@@ -103,14 +104,14 @@ dl .s{font-weight:600;border-top:2px solid var(--ink);padding-top:8px}
 <h2>Збир</h2>
 <dl class="n" id="sum"></dl>
 <label class="chk"><input type="checkbox" id="pau">Паушални трошкови од 2% награде (члан 9)</label>
-<label class="chk"><input type="checkbox" id="pdv">Адвокат је у систему ПДВ, додај 20% (без такси и издатака)</label>
+<label class="chk"><input type="checkbox" id="pdv">Адвокат је у систему ПДВ, додати 20% (без такси и издатака)</label>
 <h2 style="margin-top:22px">Текст за копирање</h2>
 <div class="g">
 <label class="wide">Врста текста<select id="kind"><option value="z">Захтев суду за накнаду трошкова</option><option value="o">Обрачун за странку, уз приказ Тарифе</option></select></label>
 <label id="lwho">Подносилац<select id="who"><option>Тужилац</option><option>Тужена страна</option><option>Предлагач</option><option>Противник предлагача</option><option>Извршни поверилац</option><option>Извршни дужник</option><option>Подносилац жалбе</option><option>Окривљени</option><option>Странка</option></select></label>
 </div>
 <textarea id="out" readonly aria-label="Текст за копирање"></textarea>
-<div class="act" style="margin-top:0"><button class="p" id="word">Преузми Word</button><button id="copy">Копирај текст</button><button id="print">Штампај или PDF</button></div> <span id="msg" role="status"></span>
+<div class="act" style="margin-top:0"><button class="p" id="word">Преузмите Word</button><button id="copy">Копирајте текст</button><button id="print">Одштампајте или сачувајте PDF</button></div> <span id="msg" role="status"></span>
 </aside>
 </main>
 
@@ -122,8 +123,8 @@ dl .s{font-weight:600;border-top:2px solid var(--ink);padding-top:8px}
 <li>Рад ноћу, викендом и државним празником: 50% више (члан 4), само по позиву странке, суда или органа.</li>
 <li>Преко 667.000 поена вредности рачуна се сваки започети износ, како пише у Тарифи. Табеларни приказ Коморе ту даје до 70 динара мање по поднеску.</li>
 <li>У кривичном поступку, за заступање оштећеног на радњама рачуна се 50%, а за његове поднеске пуна награда.</li>
-<li>Судску таксу, вештачење и друге издатке уносиш сам, јер нису део Тарифе.</li>
-<li>Суд досуђује само трошкове потребне за вођење парнице, по Тарифи која важи када одлучује (члан 11). Провери вредност поена пре предаје.</li>
+<li>Судску таксу, вештачење и друге издатке уносите сами, јер нису део Тарифе.</li>
+<li>Суд досуђује само трошкове потребне за вођење парнице, по Тарифи која важи када одлучује (члан 11). Проверите вредност поена пре предаје.</li>
 </ul></div></section>
 
 <div id="pr"></div>
@@ -177,7 +178,7 @@ ap:{t:'Прибављање апостила (50%)',d:'прибављање ап
 kt:{t:'Подаци катастра из проширене базе, по делу парцеле или објекту',d:'прибављање података катастра',p:50,tb:80},
 op:{t:'Опомена или допис противној страни са захтевом (50%)',d:'састав опомене',m:.5,tb:81},
 do:{t:'Остали дописи',d:'састав дописа',p:100,tb:81},
-sa:{t:'Правни савет или мишљење',d:'правни савет',m:1,tb:78,w:'Не наплаћује се ако заступаш странку у том поступку или је уговорен паушал.'},
+sa:{t:'Правни савет или мишљење',d:'правни савет',m:1,tb:78,w:'Не наплаћује се ако адвокат заступа странку у том поступку или је уговорен паушал.'},
 kf:{t:'Састанак или конференција, по започетом сату',d:'присуствовање састанку',p:0,h:300,tb:79,w:'Не наплаћује се ако је уговорен паушал.'},
 od:{t:'Одсуство из канцеларије, по започетом сату',d:'одсуствовање из канцеларије',p:0,h:100,tb:'чл. 9',mx:10,c:1},
 au:{t:'Превоз сопственим возилом (30% цене бензина по километру)',d:'превоз сопственим возилом',tb:'чл. 9',c:1,car:1},
@@ -210,11 +211,11 @@ const mark=()=>{past.push(JSON.stringify(S));if(past.length>40)past.shift()};
 $('proc').innerHTML=G.map(([g],i)=>`<optgroup label="${g}">${P.filter(p=>p.id.startsWith(i+'-')).map(p=>`<option value="${p.id}">${g}: ${p.t}</option>`).join('')}</optgroup>`).join('');
 function acts(){const p=P.find(x=>x.id==S.proc),o=$('act').value;$('act').innerHTML=Object.keys(A).filter(k=>ok(k,p)).map(k=>`<option value="${k}">${A[k].t}</option>`).join('');if(o&&ok(o,p))$('act').value=o}
 function rows(){$('rows').innerHTML=S.rows.map((r,i)=>{const a=A[r.k],f=(n,l,c='')=>`<label class="${c}">${l}<input id="${n}${i}" data-i="${i}" data-f="${n}" ${/^(am|km|fu)$/.test(n)?'inputmode="decimal"':'type="number" min="1"'} value="${esc(r[n]??(n=='am'||n=='km'||n=='fu'?'':1))}"></label>`;
- return `<div class="r"><div class="t"><input id="d${i}" data-i="${i}" data-f="d" value="${esc(r.d)}" aria-label="Опис"><span class="a n" id="s${i}"></span></div><div class="f">${f('q','Количина')}${a.h?f('h',r.k=='od'?'Сати, до 10':'Започ. сати'):''}${a.z?f('z','Захтева'):''}${a.car?f('km','Километара')+f('fu','Бензин, дин/л','d')+f('am','Путарина','d'):''}${a.free?f('am','Износ, дин','d'):''}${a.c||a.free?'':`<label class="chk"><input type="checkbox" id="n${i}" data-i="${i}" data-f="n" ${r.n?'checked':''}>Ноћ, викенд, празник</label>`}<button data-x="${i}" aria-label="Уклони: ${esc(r.d)}">Уклони</button></div><div class="e" id="e${i}"></div></div>`}).join('')||'<p>Још нема радњи. Изабери радњу изнад и кликни на „Додај“.</p>'}
+ return `<div class="r"><div class="t"><input id="d${i}" data-i="${i}" data-f="d" value="${esc(r.d)}" aria-label="Опис"><span class="a n" id="s${i}"></span></div><div class="f">${f('q','Количина')}${a.h?f('h',r.k=='od'?'Сати, до 10':'Започ. сати'):''}${a.z?f('z','Захтева'):''}${a.car?f('km','Километара')+f('fu','Бензин, дин/л','d')+f('am','Путарина','d'):''}${a.free?f('am','Износ, дин','d'):''}${a.c||a.free?'':`<label class="chk"><input type="checkbox" id="n${i}" data-i="${i}" data-f="n" ${r.n?'checked':''}>Ноћ, викенд, празник</label>`}<button data-x="${i}" aria-label="Уклоните: ${esc(r.d)}">Уклоните</button></div><div class="e" id="e${i}"></div></div>`}).join('')||'<p>Још нема радњи. Изаберите радњу изнад и кликните на „Додајте“.</p>'}
 const tb=(a,p)=>a.tb?(typeof a.tb=='number'?'Тарифни број '+a.tb:'члан 9. Тарифе'):'k'in a?'Тарифни број '+p.n[a.k]:'';
 function show(){const T=total(S),p=T.p,b=base(p,S),v=p.b=='v'||p.b=='u';
  $('lval').hidden=!v;$('lpct').hidden=p.b!='u';$('lpc2').hidden=p.b!='u'||S.pct!='p';$('lval').firstChild.data=p.b=='u'?'Тржишна вредност, динара':'Вредност, динара';
- $('info').textContent=v&&!num(S.val)?'Унеси вредност да би се награда израчунала.':(p.is?'Награда за исправу: ':'Основна награда за поднесак: ')+fmt(b)+' динара';
+ $('info').textContent=v&&!num(S.val)?'Унесите вредност да би се награда израчунала.':(p.is?'Награда за исправу: ':'Основна награда за поднесак: ')+fmt(b)+' динара';
  $('ex').hidden=!S.ex;$('big').textContent=fmt(T.all);
  S.rows.forEach((r,i)=>{const c=T.c[i],a=A[r.k];$('s'+i).textContent=fmt(c.sum);const e=$('e'+i);e.className='e'+(c.bad?' bad':'');
  e.textContent=c.bad?'Ова радња не постоји у изабраном поступку и није урачуната.':[tb(a,p),c.q>1?c.q+' × '+fmt(c.one):'',c.u?'увећање '+c.u*100+'% (странке и захтеви)':'',c.n?'увећање 50% (члан 4)':'',a.w||''].filter(Boolean).join(' · ')});
@@ -234,16 +235,16 @@ $('rows').addEventListener('click',e=>{const x=e.target.dataset.x;if(x===undefin
 $('addb').addEventListener('click',()=>{const k=$('act').value;mark();S.rows.push({k,d:A[k].d,q:1,h:1,z:1});rows();show();$('d'+(S.rows.length-1)).focus()});
 $('new').addEventListener('click',()=>{mark();S={...blank(),pv:S.pv,pdv:S.pdv};$('name').value='';all();$('val').focus()});
 $('undo').addEventListener('click',()=>{const now=JSON.stringify(S);let p;while(past.length&&(p=past.pop())===now);if(p&&p!==now)S=JSON.parse(p);all()});
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').value);$('msg').textContent='Копирано.'}catch{$('out').focus();$('out').select();$('msg').textContent='Текст је означен, притисни Ctrl+C.'}});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').value);$('msg').textContent='Копирано.'}catch{$('out').focus();$('out').select();$('msg').textContent='Текст је означен, притисните Ctrl+C.'}});
 
 const LK='tarifa-lista',lst=()=>{try{return JSON.parse(localStorage.getItem(LK))||{}}catch{return{}}},say=t=>$('fm').textContent=t;
 const put=o=>{try{localStorage.setItem(LK,JSON.stringify(o));return true}catch{say('Прегледач не дозвољава чување.');return false}};
 const draw=n=>{const k=Object.keys(lst()).sort((a,b)=>a.localeCompare(b,'sr'));$('list').innerHTML=k.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')||'<option value="">Нема сачуваних</option>';if(n)$('list').value=n;$('open').disabled=$('del').disabled=!k.length};
 let sure='';
-$('keep').addEventListener('click',()=>{const n=$('name').value.trim();if(!n){say('Упиши ознаку предмета.');$('name').focus();return}const o=lst();if(n in o&&S.name!==n&&sure!==n){sure=n;say('Обрачун са том ознаком већ постоји. Кликни још једном да га замениш.');return}sure='';S.name=n;S.ex=false;o[n]=S;if(put(o)){draw(n);show();say('Сачувано.')}});
+$('keep').addEventListener('click',()=>{const n=$('name').value.trim();if(!n){say('Упишите ознаку предмета.');$('name').focus();return}const o=lst();if(n in o&&S.name!==n&&sure!==n){sure=n;say('Обрачун са том ознаком већ постоји. Кликните још једном да га замените.');return}sure='';S.name=n;S.ex=false;o[n]=S;if(put(o)){draw(n);show();say('Сачувано.')}});
 $('open').addEventListener('click',()=>{const o=lst()[$('list').value];if(!o)return;mark();S={...blank(),...o};$('name').value=S.name||'';all();say('Отворено.')});
 let dl='';
-$('del').addEventListener('click',()=>{const n=$('list').value,o=lst();if(!(n in o))return;if(dl!==n){dl=n;say('Кликни још једном да трајно обришеш: '+n);return}dl='';delete o[n];if(put(o)){draw();say('Обрисано.')}});
+$('del').addEventListener('click',()=>{const n=$('list').value,o=lst();if(!(n in o))return;if(dl!==n){dl=n;say('Кликните још једном да трајно обришете: '+n);return}dl='';delete o[n];if(put(o)){draw();say('Обрисано.')}});
 // Word: најмањи исправан .docx, Times New Roman 12, увучени пасуси
 const crcT=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^n>>>1:n>>>1;return n>>>0});
 const crc=b=>{let c=-1;for(const x of b)c=crcT[(c^x)&255]^c>>>8;return(c^-1)>>>0};
@@ -256,7 +257,7 @@ function docx(txt){const X='<?xml version="1.0" encoding="UTF-8" standalone="yes
  return zip([['[Content_Types].xml',X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
  ['_rels/.rels',X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
  ['word/document.xml',X+`<w:document ${W}><w:body>${ps}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1417" w:right="1417" w:bottom="1417" w:left="1417" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr></w:body></w:document>`]])}
-$('word').addEventListener('click',()=>{if(!$('out').value){$('msg').textContent='Прво додај радње.';return}const a=document.createElement('a');a.href=URL.createObjectURL(docx($('out').value));a.download=((S.kind=='z'?'Трошковник ':'Обрачун ')+(S.name||'')).trim().replace(/[^\p{L}\p{N} ._-]/gu,'-')+'.docx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('msg').textContent='Word је преузет.'});
+$('word').addEventListener('click',()=>{if(!$('out').value){$('msg').textContent='Прво додајте радње.';return}const a=document.createElement('a');a.href=URL.createObjectURL(docx($('out').value));a.download=((S.kind=='z'?'Трошковник ':'Обрачун ')+(S.name||'')).trim().replace(/[^\p{L}\p{N} ._-]/gu,'-')+'.docx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('msg').textContent='Word је преузет.'});
 $('print').addEventListener('click',()=>{$('pr').innerHTML=$('out').value.split('\n').map(l=>`<p>${esc(l)}</p>`).join('');print()});
 draw();
 if(location.protocol=='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
