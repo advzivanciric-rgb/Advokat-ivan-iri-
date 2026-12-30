@@ -1,0 +1,5 @@
+const C='namirenje-1',P='https://raw.githubusercontent.com/advzivanciric-rgb/Advokat-ivan-iri-/podaci/';
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest.webmanifest','icon-192.png','icon-512.png','../fontovi/onest-cyrillic.woff2','../fontovi/onest-latin.woff2','../fontovi/onest-latin-ext.woff2'])).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('namirenje-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+// Страница и списак продаја раде и без интернета, са последњим преузетим стањем. Стопе и курс НБС не иду кроз кеш.
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!(new URL(e.request.url).origin===location.origin||e.request.url.startsWith(P)))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const k=r.clone();e.waitUntil(caches.open(C).then(c=>c.put(e.request,k)))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true})))});
