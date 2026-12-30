@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="sr-Cyrl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Калкулатор затезне камате у динарима и еврима</title>
+<meta name="description" content="Обрачун законске и уговорене затезне камате у динарима и еврима, са уплатама, стопама Народне банке Србије и текстом за поднесак.">
+<link rel="canonical" href="https://advzivanciric-rgb.github.io/Advokat-ivan-iri-/kamata/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0b5d63">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e8eeee);--dim:light-dark(#555d63,#a3b0b2);--rule:light-dark(#cfd5d7,#2f3c3f);--main:light-dark(#0b5d63,#0f4b50);--soft:light-dark(#eaf2f2,#142326);--link:light-dark(#0b5d63,#7fd0d4);--warn:light-dark(#a3260f,#ff9c85)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Georgia,serif;line-height:1.1;margin:0}
+h1{font-size:clamp(28px,4.5vw,42px);font-weight:600}h2{font-size:22px;margin-bottom:14px}
+label{display:block;font-size:14px;color:var(--dim)}
+input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+input:not([type=checkbox]),select{width:100%;height:44px;padding:0 10px;margin-top:4px;background:var(--bg);border:1px solid var(--rule);border-radius:4px}
+input[type=checkbox]{width:20px;height:20px;accent-color:#0b5d63;flex:none}
+button{min-height:44px;padding:0 16px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);cursor:pointer}
+button.p{background:#0b5d63;border-color:#0b5d63;color:#fff;font-weight:600}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.n{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--main);color:#fff;padding-block:22px 28px}
+header a{color:#fff}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;margin-bottom:18px;font-size:15px}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 24px}.top a{padding-block:10px}
+.hero{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+.hero p{margin:8px 0 0;font-size:15px}
+#big{font:600 clamp(30px,5vw,46px)/1.05 Georgia,serif;white-space:nowrap}
+.seg{display:flex}.seg button{min-height:44px;background:none;color:#fff;border-color:rgb(255 255 255/.5);border-radius:0;font-size:15px}
+.seg button+button{border-left:0}.seg button[aria-pressed=true]{background:#fff;color:#0b5d63;font-weight:600}
+.info{margin-block:14px;font-size:15px}.info p{margin:0 0 4px}
+.warn{color:var(--warn)}
+</style>
+<header><div class="w">
+<div class="top"><nav aria-label="Навигација"><a href="../">Адвокат Живан Ћирић, почетна страна</a><a href="../kalkulatori/">Сви калкулатори</a></nav>
+<div class="seg" role="group" aria-label="Писмо" data-no><button id="bcir" type="button" lang="sr-Cyrl">Ћирилица</button><button id="blat" type="button" lang="sr-Latn">Latinica</button></div></div>
+<div class="hero"><div><h1>Калкулатор затезне камате</h1><p>Динари и еври, по стопама Народне банке Србије</p></div>
+<div><div id="bigl">Камата, динара</div><div id="big" class="n">0,00</div><div id="big2" class="n" style="margin-top:6px"></div></div></div>
+</div></header>
+<div class="w info"><p><strong>Обрачун је информативан</strong> и није правни савет. Износи и имена остају само у Вашем прегледачу.</p><p id="nbs" role="status">Стопе су из историје НБС, преузете 30.12.2026.</p></div>
+<style>
+.files{padding-block:14px;border-block:1px solid var(--rule)}.files .w{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.files label{flex:1 1 220px}#pr{display:none}
+@media print{body>*:not(#pr){display:none!important}#pr{display:block;color:#000;background:#fff;font:12pt/1.4 "Times New Roman",serif}#pr p{margin:0 0 6pt;text-align:justify}#pr .c{text-align:center;font-weight:bold}#pr table{width:100%;border-collapse:collapse;font-size:10pt;margin:6pt 0 10pt}#pr td,#pr th{border:1px solid #777;padding:2pt 4pt;text-align:right}#pr td:first-child,#pr th:first-child{text-align:left}#pr tr{break-inside:avoid}}
+</style>
+<section class="files" aria-label="Сачувани обрачуни"><div class="w">
+<label>Ознака предмета<input id="name" autocomplete="off"></label><button class="p" id="keep">Сачувајте</button>
+<label>Сачувани обрачуни<select id="list" data-no></select></label><button id="open">Отворите</button><button id="del">Обришите</button>
+<span id="fm" role="status"></span></div></section>
+<style>
+.set{background:var(--soft);padding-block:22px}
+.g{display:grid;gap:14px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.g>*{grid-column:span 2}.g>.wide{grid-column:span 4}.g>.all{grid-column:1/-1}.g>.o1{grid-column:span 1}.g>.o3{grid-column:span 3}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink);font-size:15px}
+[hidden]{display:none!important}
+.hint{margin:10px 0 0;font-size:14px;color:var(--dim)}
+.in{display:flex;gap:8px;align-items:end}.in label{flex:1}
+@media(max-width:640px){.g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.g>*{grid-column:span 1}.g>.wide,.g>.m2{grid-column:span 2}}
+</style>
+<section class="set" aria-label="Основни подаци"><div class="w">
+<div class="g">
+<label class="o1 m2">Валута дуга<select id="cur"><option value="RSD">Динар</option><option value="EUR">Евро</option></select></label>
+<label class="o3 m2">Стопа<select id="reg"><option value="z">Законска затезна камата</option><option value="v">Уговорена, ако је виша од законске (члан 277. став 2. ЗОО)</option><option value="u">Само уговорена стопа</option><option value="k">Дуг грађанина према банци или другом даваоцу финансијске услуге</option></select></label>
+<label id="lur" class="m2" style="order:1">Уговорена стопа, % годишње<input id="ur" inputmode="decimal"></label>
+<div class="in m2"><label>Обрачун закључно са<input id="end" type="date" min="2012-12-25" max="2099-12-31"></label><button id="today" type="button">Данас</button></div>
+</div>
+<p class="hint" id="regh"></p>
+</div></section>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;padding-block:28px 40px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.r{border-top:1px solid var(--rule);padding:12px 0 14px}
+.r .f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr) auto;gap:10px;align-items:end}.r .f .op{grid-column:1/-1}
+.r.u .f{grid-template-columns:minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,1.3fr) auto}
+.r .f label{font-size:13px}.r .f button{color:var(--warn);padding:0 12px}
+@media(max-width:640px){.r .f,.r.u .f{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.r .f button{justify-self:start}}
+.r .e{color:var(--dim);font-size:14px;margin-top:8px}.r .e.bad{color:var(--warn)}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.note{font-size:14px;color:var(--dim)}
+section h2+.note{margin:-6px 0 14px}
+details{border-top:1px solid var(--rule)}details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{padding:12px 0;cursor:pointer;font-weight:600;min-height:44px}
+details>.in2{padding:4px 0 18px}
+#warn{margin:0 0 18px;padding:0;list-style:none}#warn:empty{display:none}#warn li{padding:10px 14px;margin-bottom:8px;border:1px solid var(--warn);border-radius:4px;font-size:15px}
+</style>
+<main class="w">
+<section>
+<ul id="warn" role="status"></ul>
+<h2>Потраживања</h2>
+<p class="note" id="ex">Приказан је измишљен пример. Кликните на „Нови обрачун“ за свој предмет.</p>
+<div id="cl"></div>
+<div class="act"><button class="p" id="addg">Додајте потраживање</button><button id="addt">Додајте трошкове поступка</button></div>
+<h2 style="margin-top:34px">Уплате дужника</h2>
+<div id="pl"></div>
+<div class="act"><button id="addp">Додајте уплату</button></div>
+<div style="margin-top:34px">
+<details id="dm"><summary>Више месечних износа одједном (зарада, закуп, издржавање)</summary><div class="in2"><div class="g">
+<label class="wide">Опис<input id="md"></label><label>Месечни износ<input id="ma" inputmode="decimal"></label>
+<label>Камата на први износ тече од<input id="mf" type="date"></label><label>Број месеци<input id="mn" type="number" min="1" max="120" value="12"></label>
+<label>Најраније од подношења тужбе<input id="mt" type="date"></label></div>
+<p class="hint">За повремена давања затезна камата тече тек од дана када је суду поднет захтев за њихову исплату (члан 279. став 3. ЗОО). Ако се то односи на Ваш случај, упишите дан подношења тужбе.</p>
+<div class="act"><button id="madd">Додајте месечне износе</button><span id="mm" role="status"></span></div></div></details>
+<details id="ds"><summary>Посебни случајеви: стечај, камата на камату, накнада од 20.000 динара</summary><div class="in2"><div class="g">
+<label class="wide">Дан отварања стечаја над дужником<input id="st" type="date"></label>
+<p class="hint all" style="margin:-6px 0 6px">За необезбеђена потраживања камата престаје да тече даном отварања стечаја (члан 85. Закона о стечају). Последњи обрачунати дан је дан пре отварања.</p>
+<label class="wide">Дан када је суду поднет захтев за исплату камате<input id="kk" type="date"></label>
+<p class="hint all" style="margin:-6px 0 6px">Од тог дана се и на до тада обрачунату, а неисплаћену камату рачуна законска затезна камата (члан 279. став 2. ЗОО). Оставите празно ако то не тражите.</p>
+<label class="wide">Број закаснелих обавеза за накнаду од 20.000 динара<input id="nk" type="number" min="0" max="500"></label>
+<p class="hint all" style="margin:-6px 0 6px">Само за комерцијалне трансакције између привредних субјеката и јавног сектора (члан 5. Закона о роковима измирења новчаних обавеза у комерцијалним трансакцијама). Право престаје три године од доспелости.</p>
+<label class="wide">Редослед урачунавања уплата<select id="red"><option value="z">По закону: трошкови, камата, главница</option><option value="g">Најпре главница, само ако је тако договорено</option></select></label>
+</div></div></details></div>
+<div class="act" style="margin-top:22px"><button id="new">Нови обрачун</button><button id="undo">Поништите последњу измену</button></div>
+</section>
+<style>
+aside{align-self:start;position:sticky;top:16px}@media(max-width:900px){aside{position:static}}
+dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;margin:0 0 16px}dd{margin:0;text-align:right}
+dl .s{font-weight:600;border-top:2px solid var(--ink);padding-top:8px}
+#out{width:100%;min-height:320px;padding:14px;margin:12px 0;border:1px solid var(--rule);border-radius:4px;background:var(--bg);font:16px/1.5 "Times New Roman",Tinos,serif;resize:vertical}
+</style>
+<aside>
+<h2>Збир</h2>
+<dl class="n" id="sum"></dl>
+<div id="fx"><div class="in"><label>Средњи курс НБС, динара за евро<input id="kurs" inputmode="decimal"></label><button id="kget" type="button">Узмите курс НБС</button></div><p class="hint" id="kinfo" role="status"></p></div>
+<h2 style="margin-top:26px">Текст за копирање</h2>
+<div class="g">
+<label class="wide">Врста текста<select id="kind"><option value="o">Обрачун камате за спис</option><option value="t">Тужбени захтев</option><option value="p">Опомена пред тужбу</option><option value="s">Пријава потраживања у стечају</option></select></label>
+<label id="lrok" class="m2">Рок, дана<select id="rok"><option value="15">15</option><option value="8">8</option></select></label>
+<label class="wide" style="grid-column:1/-1">Поверилац<input id="pov" autocomplete="off"></label>
+<label class="wide" style="grid-column:1/-1">Дужник<input id="duz" autocomplete="off"></label>
+</div>
+<p class="hint" id="rokh"></p>
+<textarea id="out" readonly aria-label="Текст за копирање"></textarea>
+<div class="act" style="margin-top:0"><button class="p" id="word">Преузмите Word</button><button id="copy">Копирајте текст</button><button id="print">Одштампајте или сачувајте PDF</button></div> <span id="msg" role="status"></span>
+</aside>
+</main>
+<style>
+.per{padding-block:8px 34px}.sc{overflow-x:auto}
+td span{white-space:nowrap}#per td:first-child{white-space:normal}@media(max-width:640px){#per table{font-size:13px}#per th{font-size:12px}#per th,#per td{padding-right:7px}#per td:last-child,#per th:last-child{padding-right:0}}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 12px 8px 0;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{font-weight:600;font-size:14px;color:var(--dim);vertical-align:bottom}th:first-child,td:first-child{text-align:left}td:last-child,th:last-child{padding-right:0}
+tr.sum td{font-weight:600;border-bottom:0}.per summary span{font-weight:400;color:var(--dim)}
+</style>
+<section class="per w"><h2>Обрачун по периодима</h2><div id="per"></div></section>
+<style>
+.stope{padding-block:8px 34px}
+.stope{--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624)}
+#ch{position:relative;margin-top:6px}#ch svg{display:block;width:100%;overflow:visible;touch-action:pan-y}
+#ch text{fill:var(--dim);font:13px system-ui,sans-serif}#ch text.l{fill:var(--ink);font-weight:600}
+#tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:8px 12px;font-size:14px;white-space:nowrap}
+#tip i{display:inline-block;width:14px;height:3px;margin-right:8px;vertical-align:middle}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px}@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="stope w"><h2>Законска затезна камата од 25.12.2012.</h2><p class="note" id="chn"></p><div id="ch"></div>
+<details style="margin-top:14px"><summary>Све стопе у табели</summary><div class="two in2" id="tb"></div></details>
+<p class="hint">Извор: <a href="https://webappcenter.nbs.rs/WebApp/FinancialMarket/ZatezneKamate/Index" style="color:var(--link)">НБС, стопе по Закону о затезној камати</a> и <a href="https://webappcenter.nbs.rs/WebApp/FinancialMarket/ZatezneKamateZastitaKorisnika/Index" style="color:var(--link)">НБС, стопе по Закону о заштити корисника финансијских услуга</a>.</p></section>
+<style>.how{background:var(--soft);padding-block:28px}.how ul{columns:2 320px;column-gap:40px;padding-left:20px;margin:0}.how li{break-inside:avoid;margin-bottom:10px;font-size:15px}</style>
+<section class="how"><div class="w"><h2>Како рачуна</h2><ul>
+<li>Прост рачун, без приписа камате главници: дуг × стопа × број дана / (100 × 365, односно 366 дана). Рачунају се сви календарски дани (члан 6. Закона о затезној камати, „Службени гласник РС“, бр. 119/2012).</li>
+<li>Улазе и дан од ког камата тече и дан закључно са којим се рачуна.</li>
+<li>Динар: референтна стопа НБС увећана за осам процентних поена. Евро: стопа Европске централне банке на главне операције рефинансирања увећана за осам процентних поена (чл. 3. и 4).</li>
+<li>Дуг који гласи на евре, а плаћа се у динарима, има стопу за евро (члан 5). За њега изаберите евро.</li>
+<li>Нова стопа важи од наредног дана од објављивања на сајту НБС (члан 7).</li>
+<li>На дан уплате камата се рачуна на стари износ, а на умањени од наредног дана.</li>
+<li>Уплата се урачунава прво у трошкове, затим у камату, па у главницу (члан 313. Закона о облигационим односима, ЗОО). Ако има више дугова, намирују се редом доспелости, осим ако дужник при уплати одреди други дуг (члан 312). Редослед доспелости овде је редослед дана од којих камата тече.</li>
+<li>Дуг грађанина по уговору о финансијској или платној услузи: од 15.3.2025. увећање је шест уместо осам процентних поена, а ако је уговорена редовна стопа виша, важи она (члан 11. Закона о заштити корисника финансијских услуга, „Службени гласник РС“, бр. 19/2025). За дане пре тога рачуна се законска стопа.</li>
+<li>Не рачуна камату пре 25.12.2012, камату на порез и друге јавне приходе, ни конформну методу.</li>
+</ul></div></section>
+<div id="pr"></div>
+<script>
+/*LOGIC*/
+// Стопе: историја НБС (webappcenter.nbs.rs), преузета 30.12.2026. „важи од:стопа“; z = члан 3. и 4. ЗЗК (+8), p = члан 11. ЗЗКФУ (+6).
+const RAW={z:{RSD:'2012-12-25:19.25 2013-01-18:19.5 2013-02-06:19.75 2013-05-15:19.25 2013-06-07:19 2013-10-19:18.5 2013-11-08:18 2013-12-18:17.5 2014-05-09:17 2014-06-13:16.5 2014-11-14:16 2015-03-13:15.5 2015-04-10:15 2015-05-12:14.5 2015-06-12:14 2015-08-14:13.5 2015-09-11:13 2015-10-15:12.5 2016-02-12:12.25 2016-07-08:12 2017-09-08:11.75 2017-10-10:11.5 2018-03-15:11.25 2018-04-13:11 2019-07-12:10.75 2019-08-09:10.5 2019-11-08:10.25 2020-03-12:9.75 2020-04-10:9.5 2020-06-12:9.25 2020-12-11:9 2022-04-08:9.5 2022-05-13:10 2022-06-10:10.5 2022-07-08:10.75 2022-08-12:11 2022-09-09:11.5 2022-10-07:12 2022-11-11:12.5 2022-12-09:13 2023-01-13:13.25 2023-02-10:13.5 2023-03-10:13.75 2023-04-07:14 2023-06-09:14.25 2023-07-14:14.5 2024-06-14:14.25 2024-07-12:14 2024-09-13:13.75 2026-11-13:14',
+EUR:'2012-12-25:8.75 2013-05-08:8.5 2013-11-13:8.25 2014-06-11:8.15 2014-09-10:8.05 2016-03-16:8 2022-07-27:8.5 2022-09-14:9.25 2022-11-02:10 2022-12-21:10.5 2023-02-08:11 2023-03-22:11.5 2023-05-10:11.75 2023-06-21:12 2023-08-02:12.25 2023-09-20:12.5 2024-06-12:12.25 2024-09-18:11.65 2024-10-23:11.4 2024-12-18:11.15 2025-02-05:10.9 2025-03-12:10.65 2025-04-23:10.4 2025-06-11:10.15 2026-06-17:10.4 2026-09-16:10.65 2026-12-23:10.9'},
+p:{RSD:'2025-03-15:11.75 2026-11-13:12',
+EUR:'2025-03-15:8.65 2025-04-23:8.4 2025-06-11:8.15 2026-06-17:8.4 2026-09-16:8.65 2026-12-23:8.9'}};
+const DAY=864e5,toN=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');if(!m)return NaN;const t=Date.UTC(+m[1],m[2]-1,+m[3]);return new Date(t).getUTCDate()==+m[3]?t/DAY:NaN};
+const iso=n=>new Date(n*DAY).toISOString().slice(0,10),yr=n=>new Date(n*DAY).getUTCFullYear(),leap=y=>y%4==0&&(y%100!=0||y%400==0),gd=n=>leap(yr(n))?366:365;
+const TAB={};for(const k in RAW){TAB[k]={};for(const c in RAW[k])TAB[k][c]=RAW[k][c].split(' ').map(x=>{const[d,r]=x.split(':');return[toN(d),+r]})}
+const num=s=>{s=String(s??'').trim().replace(/\s/g,'');s=s.includes(',')?s.replace(/\./g,'').replace(',','.'):/^\d{1,3}(\.\d{3})+$/.test(s)?s.replace(/\./g,''):s;const n=parseFloat(s);return n>0&&n<1e12?n:0},par=s=>Math.round(num(s)*100);
+const at=(t,n)=>{let r=null;for(const[a,x]of t){if(a>n)break;r=x}return r};
+// def = само стопа по закону, без уговорене (за камату на неисплаћену камату)
+function rate(n,S,def){const u=def?0:num(S.ur);if(S.reg=='u'&&!def)return u||null;
+ let r=at(TAB.z[S.cur],n);if(S.reg=='k')r=at(TAB.p[S.cur],n)??r;
+ return r==null?null:S.reg=='v'||S.reg=='k'?Math.max(r,u):r}
+function segs(a,b,S,def){const out=[],cand=new Set,key=n=>rate(n,S,def)+'|'+gd(n);if(!(a<=b))return out;
+ for(const k in TAB)for(const[n]of TAB[k][S.cur])if(n>a&&n<=b)cand.add(n);for(let y=yr(a)+1;y<=yr(b);y++)cand.add(Date.UTC(y,0,1)/DAY);
+ let s=a;for(const x of[...cand].sort((p,q)=>p-q).concat(b+1))if(x==b+1||key(x)!=key(s)){const r=rate(s,S,def);if(r!=null)out.push({s,e:x-1,d:x-s,r,g:gd(s)});s=x}return out}
+// Сви износи су у парама. Дан почетка, дан уплате и дан обрачуна улазе у рачун; умањена основица важи од наредног дана.
+function calc(S){const st=toN(S.st),end0=toN(S.end),E=st<=end0?st-1:end0,T=toN(S.kk),w={};
+ const C=S.claims.map((c,i)=>({i,id:c.id,d:(c.d||'').trim(),t:c.t,A:par(c.a),f:toN(c.f),p:par(c.a),n:0,old:0,ii:0,seg:[],got:0}));
+ const pays=S.pays.map((p,i)=>({i,n:toN(p.dt),A:par(p.a),to:p.to,g:0,k:0,t:0,x:0})),P=pays.filter(p=>p.A&&p.n<=E).sort((a,b)=>a.n-b.n||a.i-b.i);
+ pays.forEach(p=>{p.off=p.A>0&&!(p.n<=E);p.nod=p.A>0&&isNaN(p.n)});
+ const ord=[...C].sort((a,b)=>(isNaN(a.f)?1e9:a.f)-(isNaN(b.f)?1e9:b.f)||a.i-b.i),tr=ord.filter(c=>c.t=='t'),gl=ord.filter(c=>c.t!='t');
+ const pay=p=>{let m=p.A;const P1=c=>{const x=Math.min(m,c.p);c.p-=x;m-=x;c.got+=x;p[c.t=='t'?'t':'g']+=x},K1=c=>{for(const b of['old','n','ii']){const x=Math.min(m,c[b]);c[b]-=x;m-=x;c.got+=x;p.k+=x}};
+  const one=c=>S.red=='g'?(P1(c),K1(c)):(K1(c),P1(c)),z=C.find(c=>c.id==p.to);if(z)one(z);
+  tr.forEach(P1);if(S.red=='g'){gl.forEach(P1);tr.forEach(K1);gl.forEach(K1)}else{tr.forEach(K1);gl.forEach(one)}p.x=m};
+ const marks=[...new Set([...P.map(p=>p.n),T-1<E?T-1:NaN,E].filter(n=>!isNaN(n)))].sort((a,b)=>a-b);let prev=-Infinity,tot=0,kon=false;
+ for(const M of marks){for(const c of C){const a=Math.max(c.f,prev+1);if(!(a<=M))continue;
+   const add=(base,def,box)=>{if(base>0)for(const s of segs(a,M,S,def)){const k=Math.round(base*s.r*s.d/(100*s.g));c[box]+=k;tot+=k;c.seg.push({...s,b:base,k,kk:def?1:0})}};
+   if(c.p>0&&segs(a,M,S).reduce((x,s)=>x+s.d,0)<M-a+1)w[S.reg=='u'?'ur':'old']=1;
+   add(c.p,false,'n');if(kon)add(c.old,true,'ii')}
+  P.filter(p=>p.n==M).forEach(pay);if(M==T-1){kon=true;for(const c of C){c.old+=c.n;c.n=0;c.p0=c.p;c.o0=c.old}}prev=M}
+ const sum=(a,f)=>a.reduce((x,y)=>x+f(y),0);let day=0;if(!isNaN(E)&&!(st<=end0))for(const c of C)if(c.f<=E+1){day+=c.p*(rate(E+1,S)||0)/(100*gd(E+1));if(kon)day+=c.old*(rate(E+1,S,true)||0)/(100*gd(E+1))}
+ C.forEach(c=>{c.kam=sum(c.seg,s=>s.k);c.dana=isNaN(c.f)||!(c.f<=E)?0:E-c.f+1;c.ost=c.p+c.n+c.old+c.ii;c.kost=c.n+c.old+c.ii});
+ return{C,pays,E,st,T:kon?T:NaN,w,G:sum(gl,c=>c.A),TR:sum(tr,c=>c.A),K:tot,U:sum(P,p=>p.A),X:sum(P,p=>p.x),D:sum(C,c=>c.ost),Dg:sum(gl,c=>c.p),Dt:sum(tr,c=>c.p),Dk:sum(C,c=>c.kost),day:Math.round(day)}}
+/*END*/
+{
+const $=i=>document.getElementById(i),KEY='kamata-v1',LK='kamata-lista',BASE='https://webappcenter.nbs.rs';
+const fmt=n=>(n/100).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}),pc=r=>r.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:3}),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const dm=n=>{const d=new Date(n*DAY);return d.getUTCDate()+'.'+(d.getUTCMonth()+1)+'.'+d.getUTCFullYear()+'.'},now=()=>{const d=new Date;return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY};
+const mno=(n,a,b,c)=>{const j=n%10,d=n%100;return n+' '+(j==1&&d!=11?a:j>1&&j<5&&(d<12||d>14)?b:c)},dana=n=>mno(n,'дан','дана','дана');
+// Писмо: страница је писана ћирилицом, латиница се добија пресловљавањем
+const LAT={а:'a',б:'b',в:'v',г:'g',д:'d',ђ:'đ',е:'e',ж:'ž',з:'z',и:'i',ј:'j',к:'k',л:'l',љ:'lj',м:'m',н:'n',њ:'nj',о:'o',п:'p',р:'r',с:'s',т:'t',ћ:'ć',у:'u',ф:'f',х:'h',ц:'c',ч:'č',џ:'dž',ш:'š'};
+let lat=false;try{lat=localStorage.getItem('kamata-pismo')=='lat'}catch{}if(location.hash=='#lat')lat=true;if(location.hash=='#cir')lat=false;
+const L=s=>lat?String(s).replace(/[Ђ-џ]/g,(c,i,t)=>{const m=c.toLowerCase(),x=LAT[m];if(!x)return c;if(c==m)return x;const g=t[i+1]||'',v=/[Ђ-Я]/.test(g)||(!/[а-џ]/.test(g)&&/[Ђ-Я]/.test(t[i-1]||''));return v?x.toUpperCase():x[0].toUpperCase()+x.slice(1)}):String(s);
+function slova(r=document.body){if(!lat)return;const w=document.createTreeWalker(r,5,{acceptNode:n=>n.nodeType==1?(n.matches('[data-no],script,style,textarea')?2:1):1});for(let n=w.currentNode;n;n=w.nextNode()){if(n.nodeType==3){if(/[Ђ-џ]/.test(n.data))n.data=L(n.data)}else for(const a of['aria-label','label'])if(n.hasAttribute(a))n.setAttribute(a,L(n.getAttribute(a)))}}
+const pismo=x=>{try{localStorage.setItem('kamata-pismo',x)}catch{}history.replaceState(null,'','#'+x);location.reload()};
+$('bcir').setAttribute('aria-pressed',!lat);$('blat').setAttribute('aria-pressed',lat);$('bcir').onclick=()=>pismo('cir');$('blat').onclick=()=>pismo('lat');$('md').value=L('Закупнина');
+if(lat){document.documentElement.lang='sr-Latn';document.title=L(document.title)}
+
+let uid=1;const nid=()=>'c'+Date.now().toString(36)+uid++;
+const blank=()=>({cur:'RSD',reg:'z',ur:'',end:iso(now()),st:'',kk:'',nk:0,red:'z',kurs:'117,4581',kd:'2026-12-30',ka:true,kind:'o',rok:'15',pov:'',duz:'',name:'',ex:false,claims:[{id:nid(),d:L('Главница'),t:'g',a:'',f:''}],pays:[]});
+const demo=()=>({...blank(),ex:true,claims:[{id:'d1',d:L('Главница по рачуну 114/2025'),t:'g',a:'250.000,00',f:'2025-03-01'},{id:'d2',d:L('Трошкови парничног поступка'),t:'t',a:'45.000,00',f:'2026-04-10'}],pays:[{dt:'2026-06-15',a:'60.000,00',to:''}]});
+let S=demo(),past=[],R,open={};
+const flds=['cur','reg','ur','end','st','kk','nk','red','kurs','kind','rok','pov','duz'],save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}},mark=()=>{const s=JSON.stringify(S);if(past.at(-1)!==s)past.push(s);if(past.length>40)past.shift();S.mod=true};
+const val=()=>S.cur=='EUR'?'евра':'динара',nice=e=>{const n=num(e.value);if(n)e.value=fmt(Math.round(n*100));return e.value};
+
+function rows(){const o=(v,t,s)=>`<option value="${v}" ${v==s?'selected':''}>${esc(t)}</option>`,V=S.cur=='EUR'?'евра':'динара';
+ $('cl').innerHTML=S.claims.map((c,i)=>`<div class="r"><div class="f"><label class="op">Опис<input data-i="${i}" data-f="d" value="${esc(c.d)}"></label><label>Врста<select data-i="${i}" data-f="t">${o('g','Главница',c.t)+o('t','Трошкови',c.t)}</select></label><label>Износ, ${V}<input data-i="${i}" data-f="a" inputmode="decimal" value="${esc(c.a)}"></label><label>Камата тече од<input data-i="${i}" data-f="f" type="date" max="2099-12-31" value="${esc(c.f)}"></label><button data-x="${i}" aria-label="Уклоните потраживање ${i+1}">Уклоните</button></div><div class="e n" id="ce${i}"></div></div>`).join('')||'<p class="note">Нема потраживања.</p>';
+ $('pl').innerHTML=S.pays.map((p,i)=>`<div class="r u"><div class="f"><label>Дан уплате<input data-i="${i}" data-f="dt" type="date" max="2099-12-31" value="${esc(p.dt)}"></label><label>Износ, ${V}<input data-i="${i}" data-f="a" inputmode="decimal" value="${esc(p.a)}"></label><label>Урачунајте у<select data-i="${i}" data-f="to">${o('','редом по закону',p.to)+S.claims.map((c,j)=>o(c.id,(j+1)+'. '+(c.d||'без описа'),p.to)).join('')}</select></label><button data-x="${i}" aria-label="Уклоните уплату ${i+1}">Уклоните</button></div><div class="e n" id="pe${i}"></div></div>`).join('')||'<p class="note">Нема унетих уплата.</p>';slova($('cl'));slova($('pl'))}
+
+const nak=()=>Math.min(500,Math.max(0,parseInt(S.nk)||0))*2e6,kursN=()=>num(S.kurs),din=x=>Math.round(x*kursN());
+const osn=()=>({z:S.cur=='EUR'?'са затезном каматом по стопи из члана 4. Закона о затезној камати':'са законском затезном каматом',k:'са затезном каматом по члану 11. Закона о заштити корисника финансијских услуга',u:`са уговореном каматом од ${pc(num(S.ur))}% годишње`,v:num(S.ur)?`са уговореном каматом од ${pc(num(S.ur))}% годишње, а најмање по стопи законске затезне камате`:'са законском затезном каматом'}[S.reg]);
+const ime=(c,i)=>c.d||(c.t=='t'?'Трошкови':'Главница')+(R.C.length>1?' '+(i+1):'');
+// Текст као низ блокова: {x текст, c наслов} или {t редови табеле}
+function tekst(){const b=[],v=val(),E=R.E,x=(s,c)=>b.push({x:s,c}),C=R.C.filter(c=>c.A),D=dm(E),pov=S.pov.trim(),duz=S.duz.trim(),eur=S.cur=='EUR',kr=eur&&kursN();
+ if(!C.length||isNaN(E))return b;
+ const pravo={z:'Закон о затезној камати („Службени гласник РС“, бр. 119/2012)',k:'члан 11. Закона о заштити корисника финансијских услуга („Службени гласник РС“, бр. 19/2025), а за дане пре 15.3.2025. године Закон о затезној камати („Службени гласник РС“, бр. 119/2012)',u:`уговорена стопа од ${pc(num(S.ur))}% годишње`,v:`уговорена стопа од ${pc(num(S.ur))}% годишње, односно законска затезна камата када је виша (члан 277. став 2. Закона о облигационим односима)`}[S.reg];
+ const zbir=()=>{for(const[t,n]of[['главница',R.Dg],['трошкови',R.Dt],['камата обрачуната закључно са '+D+' године',R.Dk]])if(n)x(`– ${t}: ${fmt(n)} ${v}`)};
+ if(S.kind=='o'){x('ОБРАЧУН КАМАТЕ',1);x(`закључно са ${D} године`,1);if(pov)x('Поверилац: '+pov);if(duz)x('Дужник: '+duz);x('Основ за стопу: '+pravo+'.');
+  if(R.w.old)x('Камата за дане пре 25.12.2012. године није обрачуната.');
+  C.forEach(c=>{x(`${ime(c,c.i)}: ${fmt(c.A)} ${v}${isNaN(c.f)?', без камате':', камата од '+dm(c.f)+' године'}`);if(c.seg.length)b.push({t:[['Од','До','Дана','Основица','Стопа, %','Камата'],...c.seg.map(s=>[dm(s.s),dm(s.e),String(s.d),fmt(s.b)+(s.kk?' (камата)':''),pc(s.r),fmt(s.k)]),['Укупно','','','','',fmt(c.kam)]]})});
+  const U=R.pays.filter(p=>p.A&&!p.off&&!p.nod);if(U.length){x('Уплате и њихово урачунавање:');b.push({t:[['Дан','Износ','Трошкови','Камата','Главница'],...U.sort((a,b)=>a.n-b.n).map(p=>[dm(p.n),fmt(p.A),fmt(p.t),fmt(p.k),fmt(p.g)])]})}
+  x(`Укупно обрачуната камата: ${fmt(R.K)} ${v}.`);if(R.U)x(`Укупно уплаћено: ${fmt(R.U)} ${v}.`);x(`Преостали дуг на дан ${D} године: ${fmt(R.D)} ${v}, од тога:`);zbir();
+  if(kr)x(`Динарска противвредност по средњем курсу НБС од ${S.kurs} динара за евро${S.kd&&S.ka?' на дан '+dm(toN(S.kd))+' године':''}: ${fmt(din(R.D))} динара.`);
+  if(nak())x(`Накнада за кашњење по члану 5. Закона о роковима измирења новчаних обавеза у комерцијалним трансакцијама: ${fmt(nak())} динара.`);
+  if(R.day)x(`За сваки наредни дан камата износи ${fmt(R.day)} ${v}, док се стопа не промени.`)}
+ else if(S.kind=='t'){const pos=!isNaN(R.T)&&!R.pays.some(p=>p.A&&p.n>=R.T),pr=eur?' у динарској противвредности по средњем курсу Народне банке Србије на дан исплате':'';
+  x(`ОБАВЕЗУЈЕ СЕ тужени${duz?' '+duz:''} да тужиоцу${pov?' '+pov:''} исплати${pr}:`);const li=[],zz='законском затезном каматом';
+  C.forEach(c=>{const na=c.t=='t'?'трошкова':'главнице',o=c.d&&!/^(главница|glavnica|трошкови поступка|troškovi postupka)$/i.test(c.d)?` (${c.d})`:'';
+   if(pos&&c.f<R.T){if(c.p0)li.push(`износ од ${fmt(c.p0)} ${v} на име ${na}${o}, ${osn()} од ${dm(R.T)} године до исплате`);if(c.o0)li.push(`износ од ${fmt(c.o0)} ${v} на име камате обрачунате од ${dm(c.f)} до ${dm(R.T-1)} године${o}, са ${zz} на тај износ од ${dm(R.T)} године, као дана подношења захтева суду, до исплате`)}
+   else if(!c.got&&isNaN(R.st))li.push(`износ од ${fmt(c.A)} ${v} на име ${na}${o}${isNaN(c.f)?'':`, ${osn()} од ${dm(c.f)} године до исплате`}`);
+   else{const r=isNaN(c.f)||!isNaN(R.st)&&R.E<R.st?'':`, ${osn()} од ${dm(E+1)} године до исплате`;if(c.p)li.push(`износ од ${fmt(c.p)} ${v} на име ${na}${o}${r}`);if(c.kost)li.push(`износ од ${fmt(c.kost)} ${v} на име неисплаћене камате обрачунате закључно са ${D} године${o}`)}});
+  if(nak())li.push(`износ од ${fmt(nak())} динара на име накнаде за кашњење по члану 5. Закона о роковима измирења новчаних обавеза у комерцијалним трансакцијама`);
+  if(!li.length)return[];li.forEach((l,i)=>x('– '+l+(i<li.length-1?',':',')));x(`све у року од ${S.rok} дана од дана пријема преписа пресуде.`)}
+ else if(S.kind=='p'){x('ОПОМЕНА ПРЕД ТУЖБУ',1);if(!R.D&&!nak())return[];if(duz)x('Дужник: '+duz);if(pov)x('Поверилац: '+pov);x(`На дан ${D} године Ваш дуг износи ${fmt(R.D)} ${v}${kr?` (${fmt(din(R.D))} динара по средњем курсу НБС од ${S.kurs})`:''}, и то:`);zbir();
+  C.filter(c=>c.ost).forEach(c=>x(`Основ: ${ime(c,c.i)}, ${fmt(c.A)} ${v}${isNaN(c.f)?'':', у доцњи од '+dm(c.f)+' године'}.`));if(R.U)x(`Уплате у износу од ${fmt(R.U)} ${v} су урачунате.`);
+  if(nak())x(`Дугујете и накнаду за кашњење од ${fmt(nak())} динара по члану 5. Закона о роковима измирења новчаних обавеза у комерцијалним трансакцијама.`);
+  x(`Позивамо Вас да дуг измирите у року од ${S.rok} дана од пријема ове опомене, уплатом на рачун број ____________________.${R.day?` До уплате се дуг свакога дана увећава за ${fmt(R.day)} ${v} камате.`:''}`);x('Ако дуг не измирите у том року, поверилац ће своје потраживање остварити пред судом, што повећава Ваше трошкове.')}
+ else{x('ПРИЈАВА ПОТРАЖИВАЊА',1);if(pov)x('Поверилац: '+pov);if(duz)x('Стечајни дужник: '+duz);x(`Поверилац пријављује потраживање у укупном износу од ${fmt(R.D)} ${v}${kr?`, што по средњем курсу НБС од ${S.kurs} динара за евро${S.kd&&S.ka?' на дан '+dm(toN(S.kd))+' године':''} износи ${fmt(din(R.D))} динара`:''}, и то:`);zbir();
+  C.filter(c=>c.ost).forEach(c=>x(`Основ: ${ime(c,c.i)}, ${fmt(c.A)} ${v}${isNaN(c.f)?'':', камата од '+dm(c.f)+' године'}.`));
+  x(isNaN(R.st)?'Упишите дан отварања стечаја међу посебним случајевима, јер се камата на необезбеђена потраживања рачуна до тог дана.':`Камата је обрачуната закључно са даном пре отварања стечајног поступка ${dm(R.st)} године (члан 85. став 1. Закона о стечају). Обрачун камате је у прилогу.`)}
+ return b}
+const plain=b=>b.map(k=>k.x!==undefined?k.x:k.t.map((r,i)=>i?r.length==6?r[0]=='Укупно'?`Укупно: ${r[5]}`:`${r[0]} – ${r[1]}, ${dana(+r[2])}, основица ${r[3]}, стопа ${r[4]}%: ${r[5]}`:`${r[0]}: ${r[1]} (трошкови ${r[2]}, камата ${r[3]}, главница ${r[4]})`:'').filter(Boolean).join('\n')).join('\n');
+
+let B=[];
+const REGH={z:'',v:'Рачуна се виша од две стопе за сваки период.',u:'Рачуна се само стопа коју упишете.',k:'Уговорену редовну стопу упишите ако је виша од затезне. За дане пре 15.3.2025. рачуна се законска затезна камата.'};
+function show(){R=calc(S);const v=val(),C=R.C,E=R.E,w=[],T0=now();
+ $('lur').hidden=S.reg=='z';$('regh').textContent=(S.cur=='EUR'?'Евро се бира и када се дуг у еврима плаћа у динарима (члан 5. Закона о затезној камати). ':'')+REGH[S.reg];$('regh').hidden=!$('regh').textContent;
+ if(isNaN(toN(S.end)))w.push('Упишите дан закључно са којим се рачуна.');if(R.w.ur)w.push('Упишите уговорену стопу.');if(R.w.old)w.push('За дане пре 25.12.2012. камата није обрачуната, јер су тада важили други прописи.');
+ if(!isNaN(E)&&C.some(c=>c.A&&c.f>E))w.push('Бар једно потраживање почиње после дана обрачуна, па на њега нема камате.');
+ if(E>T0)w.push(`Обрачун иде у будућност. За дане после ${dm(T0)} узета је стопа која важи данас.`);
+ if(R.pays.some(p=>p.off&&!p.nod))w.push('Уплата после дана обрачуна није урачуната.');if(R.pays.some(p=>p.nod))w.push('Уплата без датума није урачуната.');if(R.X)w.push(`Дужник је уплатио ${fmt(R.X)} ${v} више него што је дуговао.`);
+ if(nak()&&C.some(c=>c.f<T0-1095))w.push('Право на накнаду од 20.000 динара престаје три године од доспелости. Бар један дуг је старији.');
+ if(GAP[S.reg=='k'?'p':'z'])w.push(GAP[S.reg=='k'?'p':'z']);
+ $('warn').innerHTML=w.map(x=>`<li>${esc(x)}</li>`).join('');$('ex').hidden=!S.ex;
+ $('bigl').textContent=`Камата, ${v}`;$('big').textContent=fmt(R.K);$('big2').textContent=isNaN(E)?'':`Преостали дуг на дан ${dm(E)}: ${fmt(R.D)}`;
+ C.forEach(c=>{const e=$('ce'+c.i);if(!e)return;const raw=S.claims[c.i];e.className='e n'+(raw.a&&!c.A?' bad':'');e.textContent=raw.a&&!c.A?'Износ није исправан.':!c.A?'Упишите износ.':isNaN(c.f)?`Без датума нема камате · преостало ${fmt(c.ost)}`:`${dana(c.dana)} · камата ${fmt(c.kam)} · преостало ${fmt(c.ost)}`});
+ R.pays.forEach(p=>{const e=$('pe'+p.i);if(!e)return;e.className='e n'+(p.off?' bad':'');e.textContent=!p.A?'Упишите износ.':p.off?'Није урачуната.':[['трошкови',p.t],['камата',p.k],['главница',p.g],['вишак',p.x]].filter(x=>x[1]).map(x=>x[0]+' '+fmt(x[1])).join(' · ')});
+ $('sum').innerHTML=[['Главница',R.G],['Трошкови',R.TR],['Камата',R.K,1],['Уплаћено',R.U?-R.U:0],['Више уплаћено',R.X]].filter((x,i)=>!i||x[1]||x[2]).map(x=>`<dt>${x[0]}</dt><dd>${fmt(x[1])}</dd>`).join('')+`<dt class="s">Преостали дуг, ${v}</dt><dd class="s">${fmt(R.D)}</dd>`+(S.cur=='EUR'&&kursN()?`<dt>У динарима</dt><dd>${fmt(din(R.D))}</dd>`:'')+(nak()?`<dt>Накнада за кашњење, динара</dt><dd>${fmt(nak())}</dd>`:'')+(R.day?`<dt>Камата за сваки наредни дан</dt><dd>${fmt(R.day)}</dd>`:'');
+ $('fx').hidden=S.cur!='EUR';$('lrok').hidden=!/[tp]/.test(S.kind);$('rokh').textContent=S.kind=='t'?'Рок је 15 дана, а 8 дана у привредним, радним, меничним и чековним споровима.'+(S.pov||S.duz?' Имена прилагодите падежу.':''):S.kind=='s'&&isNaN(R.st)?'Упишите дан отварања стечаја међу посебним случајевима.':'';$('rokh').hidden=!$('rokh').textContent;
+ B=tekst();$('out').value=L(plain(B));per();$('undo').disabled=!past.length;save();slova()}
+function per(){const C=R.C.filter(c=>c.A&&c.seg.length);$('per').innerHTML=C.map(c=>{const o=open[c.id]??C.length<4;return `<details data-id="${esc(c.id)}" ${o?'open':''}><summary>${esc(ime(c,c.i))} <span class="n">· камата ${fmt(c.kam)}</span></summary><div class="sc in2">${o?tab(c):''}</div></details>`}).join('')||'<p class="note">Упишите износ и дан од ког камата тече.</p>'}
+const tab=c=>`<table class="n"><thead><tr><th>Период</th><th>Дана</th><th>Основица</th><th>Стопа, %</th><th>Камата</th></tr></thead><tbody>${c.seg.map(s=>`<tr><td><span>${dm(s.s)} –</span> <span>${dm(s.e)}</span></td><td>${s.d}</td><td>${fmt(s.b)}${s.kk?' (камата)':''}</td><td>${pc(s.r)}</td><td>${fmt(s.k)}</td></tr>`).join('')}<tr class="sum"><td>Укупно</td><td></td><td></td><td></td><td>${fmt(c.kam)}</td></tr></tbody></table>`;
+$('per').addEventListener('toggle',e=>{const d=e.target;if(!d.dataset.id)return;open[d.dataset.id]=d.open;const q=d.querySelector('.in2');if(d.open&&!q.firstChild){q.innerHTML=tab(R.C.find(c=>c.id==d.dataset.id));slova(q)}},true);
+function all(){flds.forEach(f=>$(f).value=S[f]);$('name').value=S.name||'';rows();show();kurs()}
+
+flds.forEach(f=>$(f).addEventListener('input',e=>{if(e.target.tagName=='SELECT')mark();S[f]=e.target.value;if(f=='kurs'){S.ka=false;S.kd='';$('kinfo').textContent=''}if(f=='cur')rows();show();if(/^(cur|end|st)$/.test(f))kurs()}));
+flds.forEach(f=>{if($(f).tagName!='SELECT')$(f).addEventListener('focus',mark)});
+$('today').onclick=()=>{mark();S.end=$('end').value=iso(now());show();kurs()};
+for(const[id,key]of[['cl','claims'],['pl','pays']]){const el=$(id);
+ el.addEventListener('focusin',e=>{if(e.target.dataset.f)mark()});
+ el.addEventListener('input',e=>{const{i,f}=e.target.dataset;if(f){S[key][i][f]=e.target.value;show()}});
+ el.addEventListener('change',e=>{const{i,f}=e.target.dataset;if(f=='a'){S[key][i].a=nice(e.target);save()}if(key=='claims'&&f=='d')$('pl').querySelectorAll('select').forEach(s=>{const o=s.options[+i+1];if(o)o.textContent=L((+i+1)+'. '+(e.target.value||'без описа'))})});
+ el.addEventListener('click',e=>{const x=e.target.dataset.x;if(x===undefined)return;mark();const[q]=S[key].splice(+x,1);if(key=='claims')S.pays.forEach(p=>{if(p.to==q.id)p.to=''});rows();show()})}
+const dodaj=(c,q)=>{mark();S.claims.push({id:nid(),a:'',f:'',...c});rows();show();const r=$('cl').lastElementChild;r.querySelector(q).focus()};
+$('addg').onclick=()=>dodaj({d:L('Главница'),t:'g'},'[data-f=a]');$('addt').onclick=()=>dodaj({d:L('Трошкови поступка'),t:'t'},'[data-f=a]');
+$('addp').onclick=()=>{mark();S.pays.push({dt:'',a:'',to:''});rows();show();$('pl').lastElementChild.querySelector('input').focus()};
+$('madd').onclick=()=>{const a=num($('ma').value),f=toN($('mf').value),n=Math.min(120,Math.max(1,parseInt($('mn').value)||1)),t=toN($('mt').value);if(!a||isNaN(f)){$('mm').textContent=L('Упишите месечни износ и први дан камате.');return}mark();
+ S.claims=S.claims.filter(c=>c.a||c.f);const d0=new Date(f*DAY);for(let i=0;i<n;i++){const y=d0.getUTCFullYear(),m=d0.getUTCMonth()+i,z=new Date(Date.UTC(y,m+1,0)).getUTCDate(),k=Date.UTC(y,m,Math.min(d0.getUTCDate(),z))/DAY;S.claims.push({id:nid(),d:`${$('md').value.trim()||L('Месечни износ')} ${i+1}/${n}`,t:'g',a:fmt(Math.round(a*100)),f:iso(k<t?t:k)})}
+ S.ex=false;rows();show();$('mm').textContent=L('Додато: '+mno(n,'износ','износа','износа')+'.')};
+$('ma').onchange=e=>nice(e.target);
+$('new').onclick=()=>{mark();S={...blank(),cur:S.cur,pov:S.pov};open={};all();$('cl').querySelector('[data-f=a]').focus()};
+$('undo').onclick=()=>{const n=JSON.stringify(S);let p;while(past.length&&(p=past.pop())===n);if(p&&p!==n)S=JSON.parse(p);all()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').value);$('msg').textContent=L('Копирано.')}catch{$('out').focus();$('out').select();$('msg').textContent=L('Текст је означен, притисните Ctrl+C.')}};
+
+const lst=()=>{try{return JSON.parse(localStorage.getItem(LK))||{}}catch{return{}}},say=t=>$('fm').textContent=L(t),put=o=>{try{localStorage.setItem(LK,JSON.stringify(o));return true}catch{say('Прегледач не дозвољава чување.');return false}};
+const draw=n=>{const k=Object.keys(lst()).sort((a,b)=>a.localeCompare(b,'sr'));$('list').innerHTML=k.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')||`<option value="">${L('Нема сачуваних')}</option>`;if(n)$('list').value=n;$('open').disabled=$('del').disabled=!k.length};
+let sure='',dl='';
+$('keep').onclick=()=>{const n=$('name').value.trim();if(!n){say('Упишите ознаку предмета.');$('name').focus();return}const o=lst();if(n in o&&S.name!==n&&sure!==n){sure=n;say('Обрачун са том ознаком већ постоји. Кликните још једном да га замените.');return}sure='';S.name=n;S.ex=false;o[n]=S;if(put(o)){draw(n);show();say('Сачувано.')}};
+const cist=o=>{const b=blank(),q={...b,...o};q.claims=(Array.isArray(o.claims)?o.claims:b.claims).map(c=>({id:String(c.id||nid()),d:String(c.d||''),t:c.t=='t'?'t':'g',a:String(c.a||''),f:String(c.f||'')}));q.pays=(Array.isArray(o.pays)?o.pays:[]).map(p=>({dt:String(p.dt||''),a:String(p.a||''),to:String(p.to||'')}));if(!(q.cur in TAB.z))q.cur='RSD';if(!(q.reg in REGH))q.reg='z';return q};
+$('open').onclick=()=>{const o=lst()[$('list').value];if(!o)return;mark();S=cist(o);open={};all();say('Отворено.')};
+$('del').onclick=()=>{const n=$('list').value,o=lst();if(!(n in o))return;if(dl!==n){dl=n;say('Кликните још једном да трајно обришете: ');$('fm').append(n);return}dl='';delete o[n];if(put(o)){draw();say('Обрисано.')}};
+
+// НБС: важеће стопе и курс чита прегледач, директно са јавног сајта НБС
+const GAP={},html=async u=>{const r=await fetch(u,{credentials:'omit',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error(r.status);return new DOMParser().parseFromString(await r.text(),'text/html')},dsr=s=>{const m=/(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/.exec(s||'');return m?Date.UTC(+m[3],m[2]-1,+m[1])/DAY:NaN};
+async function xlsx(u){const a=new Uint8Array(await(await fetch(u,{credentials:'omit',signal:AbortSignal.timeout(20000)})).arrayBuffer()),v=new DataView(a.buffer),F={};let p=a.length-22;while(p>=0&&v.getUint32(p,true)!=0x06054b50)p--;let q=v.getUint32(p+16,true);
+ for(let n=v.getUint16(p+10,true);n--;){const l=v.getUint16(q+28,true),o=v.getUint32(q+42,true);F[new TextDecoder().decode(a.subarray(q+46,q+46+l))]=[v.getUint16(q+10,true),o+30+v.getUint16(o+26,true)+v.getUint16(o+28,true),v.getUint32(q+20,true)];q+=46+l+v.getUint16(q+30,true)+v.getUint16(q+32,true)}
+ const X=async n=>{const[m,s,z]=F[n],b=new Blob([a.subarray(s,s+z)]);return new DOMParser().parseFromString(await(m?new Response(b.stream().pipeThrough(new DecompressionStream('deflate-raw'))):new Response(b)).text(),'text/xml')},tg=(d,n)=>[...d.getElementsByTagName(n)];
+ const wb=await X('xl/workbook.xml'),rl=await X('xl/_rels/workbook.xml.rels'),ss=tg(await X('xl/sharedStrings.xml'),'si').map(s=>tg(s,'t').map(t=>t.textContent).join('')),out={};
+ for(const c of['RSD','EUR']){const s=tg(wb,'sheet').find(s=>s.getAttribute('name').trim()==c),id=s.getAttribute('r:id'),t=tg(rl,'Relationship').find(r=>r.getAttribute('Id')==id).getAttribute('Target');
+  out[c]=tg(await X('xl/'+t.replace(/^\/?(xl\/)?/,'')),'row').map(r=>{const o={};for(const k of tg(r,'c')){const x=tg(k,'v')[0]?.textContent;o[k.getAttribute('r')[0]]=k.getAttribute('t')=='s'?ss[x]:x}return[dsr(o.E),+(+o.C||+o.A+ +o.B).toFixed(4)]}).filter(x=>!isNaN(x[0])&&x[1]>0&&x[1]<100).sort((x,y)=>x[0]-y[0])}
+ return out}
+async function stope(k,put){const u=BASE+put,d=await html(u),cur={};for(const r of d.querySelectorAll('table tr')){const c=[...r.cells].map(x=>x.textContent.trim());if((c[2]=='RSD'||c[2]=='EUR')&&c.length>=8){const s=num(c[5]),n=dsr(c[7]);if(s&&s<100&&!isNaN(n))cur[c[2]]=[n,s]}}
+ if(!cur.RSD||!cur.EUR)throw Error('табела');const nova=Object.keys(cur).filter(c=>cur[c][0]>TAB[k][c].at(-1)[0]);
+ if(nova.length){let H=null;const a=d.querySelector('a[href*="/Download?ID="]');try{H=await xlsx(new URL(a.getAttribute('href'),u).href)}catch{}
+  for(const c of nova){const t=TAB[k][c],zad=t.at(-1)[0],h=H?.[c],ok=h&&h.length>=t.length&&t.every(x=>h.some(y=>y[0]==x[0]&&y[1]==x[1]));
+   if(ok)t.push(...h.filter(x=>x[0]>zad));if(t.at(-1)[0]<cur[c][0]){GAP[k]=`Нова стопа је преузета са сајта НБС, али не и цела историја. Проверите да ли је између ${dm(t.at(-1)[0])} и ${dm(cur[c][0])} било још промена.`;t.push(cur[c])}}}
+ return cur}
+async function provera(){const e=$('nbs');try{const[z]=await Promise.all([stope('z','/WebApp/FinancialMarket/ZatezneKamate/Index'),stope('p','/WebApp/FinancialMarket/ZatezneKamateZastitaKorisnika/Index')]);
+  e.textContent=L(`Стопе су управо проверене на сајту НБС: динар ${pc(z.RSD[1])}% од ${dm(z.RSD[0])}, евро ${pc(z.EUR[1])}% од ${dm(z.EUR[0])}`);try{localStorage.setItem('kamata-stope',JSON.stringify({t:now(),T:TAB}))}catch{}show();graf()}
+ catch{const p=PRE;e.className=now()>p+12?'warn':'';e.textContent=L(`Сајт НБС тренутно није доступан. Рачуна се са стопама провереним ${dm(p)}${now()>p+12?' Проверите да ли је у међувремену објављена нова стопа.':''}`)}}
+let kt=0;async function kurs(){if(S.cur!='EUR'||!S.ka)return;const st=toN(S.st),e=Math.min(isNaN(st)?toN(S.end):st,now()),n=++kt;if(isNaN(e)||e<13000)return;if(S.kd==iso(e)&&num(S.kurs)){$('kinfo').textContent=L(`Средњи курс на дан ${dm(e)}`);return}$('kinfo').textContent=L('Преузимам курс са сајта НБС…');
+ try{const d=await html(`${BASE}/ExchangeRateWebApp/ExchangeRate/IndexByDate?isSearchExecuted=true&ExchangeRateListTypeID=3&Date=${dm(e)}`),r=[...d.querySelectorAll('table tr')].map(r=>[...r.cells].map(c=>c.textContent.trim())).find(c=>c[0]=='EUR');if(n!=kt||!S.ka)return;if(!r||r.length!=5||!num(r[4]))throw 0;S.kurs=$('kurs').value=r[4];S.kd=iso(e);$('kinfo').textContent=L(`Средњи курс на дан ${dm(e)}`);show()}
+ catch{if(n==kt)$('kinfo').textContent=L(`Курс није преузет. Упишите га ручно${S.kd?` или проверите: приказан је курс од ${dm(toN(S.kd))}`:'.'}`)}}
+$('kget').onclick=()=>{S.ka=true;S.kd='';kurs()};
+
+// Графикон: степенаста линија, једна оса, вредности на крају линије и при преласку
+function graf(){const W=Math.max(280,$('ch').clientWidth),H=260,l=34,r=92,t=14,b=28,a=TAB.z.RSD[0][0],z=now()+1,M=20,x=n=>l+(n-a)/(z-a)*(W-l-r),y=v=>t+(1-v/M)*(H-t-b);
+ const P=c=>TAB.z[c].filter(p=>p[0]<z).map((p,i)=>(i?`H${x(p[0]).toFixed(1)}V`:`M${x(p[0]).toFixed(1)} `)+y(p[1]).toFixed(1)).join('')+`H${x(z).toFixed(1)}`,U={RSD:['динар','--s1'],EUR:['евро','--s2']},ko=c=>at(TAB.z[c],z);
+ let ye={RSD:y(ko('RSD')),EUR:y(ko('EUR'))};if(Math.abs(ye.RSD-ye.EUR)<16){const s=ye.RSD<=ye.EUR?-1:1,m=(ye.RSD+ye.EUR)/2;ye={RSD:m+s*8,EUR:m-s*8}}
+ const step=W<560?4:2;let g='';for(const v of[0,5,10,15,20])g+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${l-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;for(let q=2014;q<=yr(z);q+=step)g+=`<text x="${x(Date.UTC(q,0,1)/DAY)}" y="${H-6}" text-anchor="middle">${q}.</text>`;
+ $('ch').innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Стопе законске затезне камате за динар и евро кроз време. Све вредности су у табели испод.">${g}${Object.keys(U).map(c=>`<path d="${P(c)}" fill="none" stroke="var(${U[c][1]})" stroke-width="2" stroke-linejoin="round"/><circle cx="${x(z)}" cy="${y(ko(c))}" r="4" fill="var(${U[c][1]})" stroke="var(--bg)" stroke-width="2"/><text class="l" x="${x(z)+10}" y="${ye[c]+5}">${U[c][0]} ${pc(ko(c))}</text>`).join('')}<line id="cx" y1="${t}" y2="${H-b}" stroke="var(--dim)" visibility="hidden"/></svg><div id="tip" class="n" hidden></div>`;
+ $('chn').textContent=`У процентима годишње. Данас важи: динар ${pc(ko('RSD'))}%, евро ${pc(ko('EUR'))}%.`;
+ $('tb').innerHTML=Object.keys(U).map(c=>`<table class="n"><thead><tr><th>${c=='RSD'?'Динар':'Евро'}, важи од</th><th>Стопа, %</th></tr></thead><tbody>${[...TAB.z[c]].reverse().map(p=>`<tr><td>${dm(p[0])}</td><td>${pc(p[1])}</td></tr>`).join('')}</tbody></table>`).join('');slova(document.querySelector('.stope'));
+ const s=$('ch').firstChild,tip=$('tip'),cx=$('cx'),off=()=>{tip.hidden=true;cx.setAttribute('visibility','hidden')};s.onpointerleave=off;
+ s.onpointermove=s.onpointerdown=e=>{const px=e.clientX-s.getBoundingClientRect().left,n=Math.round(a+(px-l)/(W-l-r)*(z-a));if(n<a||n>=z)return off();cx.setAttribute('x1',px);cx.setAttribute('x2',px);cx.setAttribute('visibility','visible');tip.innerHTML=L(`<strong>${dm(n)}</strong><br>`)+Object.keys(U).map(c=>`<i style="background:var(${U[c][1]})"></i>${L(U[c][0])} ${pc(at(TAB.z[c],n))}%`).join('<br>');tip.hidden=false;const q=tip.offsetWidth;tip.style.left=Math.max(0,px+14+q>W?px-14-q:px+14)+'px'}}
+new ResizeObserver(()=>{if($('ch').clientWidth!=graf.w){graf.w=$('ch').clientWidth;graf()}}).observe($('ch'));
+
+// Word: најмањи исправан .docx са табелама, Times New Roman
+const crcT=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^n>>>1:n>>>1;return n>>>0}),crc=b=>{let c=-1;for(const x of b)c=crcT[(c^x)&255]^c>>>8;return(c^-1)>>>0};
+function zip(files){const e=new TextEncoder,out=[],cen=[];let off=0,cs=0;const H=(sig,f)=>{const b=new Uint8Array(f.reduce((a,[n])=>a+n,4)),v=new DataView(b.buffer);v.setUint32(0,sig,true);let p=4;for(const[n,x]of f){n==4?v.setUint32(p,x,true):v.setUint16(p,x,true);p+=n}return b};
+ for(const[n,t]of files){const N=e.encode(n),D=e.encode(t),c=crc(D),com=[[2,20],[2,0],[2,0],[2,0],[2,33],[4,c],[4,D.length],[4,D.length],[2,N.length],[2,0]],h=H(0x04034b50,com);out.push(h,N,D);const q=H(0x02014b50,[[2,20],...com,[2,0],[2,0],[2,0],[4,0],[4,off]]);cen.push(q,N);cs+=q.length+N.length;off+=h.length+N.length+D.length}
+ return new Blob([...out,...cen,H(0x06054b50,[[2,0],[2,0],[2,files.length],[2,files.length],[4,cs],[4,off],[2,0]])],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+function docx(b){const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',NS='http://schemas.openxmlformats.org/',rp=(z,j)=>`<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>${j?'<w:b/>':''}<w:sz w:val="${z}"/><w:szCs w:val="${z}"/><w:lang w:val="${lat?'sr-Latn-RS':'sr-Cyrl-RS'}"/></w:rPr>`;
+ const p=(s,pp,z,j)=>`<w:p><w:pPr>${pp}</w:pPr><w:r>${rp(z,j)}<w:t xml:space="preserve">${esc(L(s))}</w:t></w:r></w:p>`,bd=['top','left','bottom','right','insideH','insideV'].map(k=>`<w:${k} w:val="single" w:sz="4" w:space="0" w:color="808080"/>`).join('');
+ const T=t=>{const n=t[0].length,w=n==6?[1450,1450,900,2272,1300,1700]:[1512,1890,1890,1890,1890];return`<w:tbl><w:tblPr><w:tblW w:w="9072" w:type="dxa"/><w:tblBorders>${bd}</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${w.map(x=>`<w:gridCol w:w="${x}"/>`).join('')}</w:tblGrid>${t.map((r,i)=>{const j=!i||r[0]=='Укупно';return`<w:tr><w:trPr><w:cantSplit/>${i?'':'<w:tblHeader/>'}</w:trPr>${r.map((c,k)=>`<w:tc><w:tcPr><w:tcW w:w="${w[k]}" w:type="dxa"/></w:tcPr>${p(c,`<w:spacing w:before="30" w:after="30"/><w:jc w:val="${k?'right':'left'}"/>`,20,j)}</w:tc>`).join('')}</w:tr>`}).join('')}</w:tbl><w:p><w:pPr><w:spacing w:after="60"/></w:pPr></w:p>`};
+ const body=b.map((k,i)=>k.t?T(k.t):p(k.x,`${b[i+1]?.t?'<w:keepNext/>':''}<w:spacing w:after="${k.c?60:120}"/>${k.c?'':'<w:ind w:firstLine="709"/>'}<w:jc w:val="${k.c?'center':'both'}"/>`,24,k.c)).join('');
+ return zip([['[Content_Types].xml',X+`<Types xmlns="${NS}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`],
+ ['_rels/.rels',X+`<Relationships xmlns="${NS}package/2006/relationships"><Relationship Id="rId1" Type="${NS}officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`],
+ ['word/document.xml',X+`<w:document xmlns:w="${NS}wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1417" w:right="1417" w:bottom="1417" w:left="1417" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr></w:body></w:document>`]])}
+const NAZ={o:'Обрачун камате',t:'Тужбени захтев',p:'Опомена',s:'Пријава потраживања'};
+$('word').onclick=()=>{if(!B.length){$('msg').textContent=L('Прво упишите износ и датум.');return}const a=document.createElement('a');a.href=URL.createObjectURL(docx(B));a.download=(L(NAZ[S.kind])+' '+(S.name||'')).trim().replace(/[^\p{L}\p{N} ._-]/gu,'-')+'.docx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('msg').textContent=L('Word је преузет.')};
+const pis=()=>{$('pr').innerHTML=B.map(k=>k.t?`<table>${k.t.map((r,i)=>`<tr>${r.map(c=>i?`<td>${esc(L(c))}</td>`:`<th>${esc(L(c))}</th>`).join('')}</tr>`).join('')}</table>`:`<p${k.c?' class="c"':''}>${esc(L(k.x))}</p>`).join('')};
+addEventListener('beforeprint',pis);$('print').onclick=()=>{pis();print()};
+
+let PRE=toN('2026-12-30');try{const o=JSON.parse(localStorage.getItem('kamata-stope'));if(o&&o.t>PRE&&o.t<=now()){let ok=true;for(const k in TAB)for(const c in TAB[k])if(!TAB[k][c].every((x,i)=>o.T[k][c][i]?.[0]==x[0]&&o.T[k][c][i]?.[1]==x[1]))ok=false;if(ok){for(const k in TAB)for(const c in TAB[k])TAB[k][c]=o.T[k][c].filter(x=>x[0]>0&&x[1]>0&&x[1]<100);PRE=o.t}}}catch{}
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.claims)){S=cist(o);if(S.ex&&!S.mod)S=demo()}}catch{}
+draw();all();slova();provera();
+if(location.protocol=='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
