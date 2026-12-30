@@ -1,0 +1,33 @@
+# Сваког јутра освежава списак јавних продаја за апликацију „Намирење“ (грана podaci, увек један комит).
+name: Licitacije
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/licitacije.yml', '.github/licitacije/**']
+permissions:
+  contents: write
+concurrency: licitacije
+jobs:
+  osvezi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Osvezi spisak
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          URL="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone -q --depth 1 --branch main "$URL" kod
+          git clone -q --depth 1 --branch podaci "$URL" podaci
+          python3 kod/.github/licitacije/osvezi.py podaci
+          cd podaci
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -q --orphan novo
+          git add licitacije.json stecaj.json
+          git commit -q -m "Spisak javnih prodaja $(TZ=Europe/Belgrade date '+%d.%m.%Y. %H:%M')"
+          git push -q --force origin novo:podaci
