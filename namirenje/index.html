@@ -298,6 +298,7 @@ const mno=(n,a,b,c)=>{const j=n%10,d=n%100;return n+' '+(j==1&&d!=11?a:j>1&&j<5&
 // Писмо: страница је писана ћирилицом, латиница се добија пресловљавањем
 const LAT={а:'a',б:'b',в:'v',г:'g',д:'d',ђ:'đ',е:'e',ж:'ž',з:'z',и:'i',ј:'j',к:'k',л:'l',љ:'lj',м:'m',н:'n',њ:'nj',о:'o',п:'p',р:'r',с:'s',т:'t',ћ:'ć',у:'u',ф:'f',х:'h',ц:'c',ч:'č',џ:'dž',ш:'š'};
 let lat=false;try{lat=localStorage.getItem('kamata-pismo')=='lat'}catch{}
+if(/^#(lat|cir)$/.test(location.hash)){lat=location.hash=='#lat';try{localStorage.setItem('kamata-pismo',lat?'lat':'cir')}catch{}history.replaceState(null,'',location.pathname)}
 const L=s=>lat?String(s).replace(/[Ђ-џ]/g,(c,i,t)=>{const m=c.toLowerCase(),x=LAT[m];if(!x)return c;if(c==m)return x;const g=t[i+1]||'',v=/[Ђ-Я]/.test(g)||(!/[а-џ]/.test(g)&&/[Ђ-Я]/.test(t[i-1]||''));return v?x.toUpperCase():x[0].toUpperCase()+x.slice(1)}):String(s);
 function slova(r=document.body){if(!lat)return;const w=document.createTreeWalker(r,5,{acceptNode:n=>n.nodeType==1?(n.matches('[data-no],script,style,textarea')?2:1):1});for(let n=w.currentNode;n;n=w.nextNode()){if(n.nodeType==3){if(/[Ђ-џ]/.test(n.data)){n._c=n.data;n.data=n._l=L(n.data)}}else for(const a of['aria-label','label'])if(n.hasAttribute(a)&&/[Ђ-џ]/.test(n.getAttribute(a))){(n._a||(n._a={}))[a]=n.getAttribute(a);n.setAttribute(a,L(n.getAttribute(a)))}}}
 $('bcir').setAttribute('aria-pressed',!lat);$('blat').setAttribute('aria-pressed',lat);$('bcir').onclick=()=>pismo('cir');$('blat').onclick=()=>pismo('lat');$('md').value=L('Закупнина');
