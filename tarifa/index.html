@@ -8,24 +8,32 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#0b5d63">
+<meta name="theme-color" content="#74142d">
+<link rel="preload" href="../fontovi/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e8eeee);--dim:light-dark(#555d63,#a3b0b2);--rule:light-dark(#cfd5d7,#2f3c3f);--main:light-dark(#0b5d63,#0f4b50);--soft:light-dark(#eaf2f2,#142326);--link:light-dark(#0b5d63,#7fd0d4);--warn:light-dark(#a3260f,#ff9c85)}
+@font-face{font-family:Onest;font-weight:100 900;font-display:swap;src:url(../fontovi/onest-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-weight:100 900;font-display:swap;src:url(../fontovi/onest-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Onest;font-weight:100 900;font-display:swap;src:url(../fontovi/onest-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161113);--ink:light-dark(#1d1417,#f3ebed);--dim:light-dark(#62575a,#bbacb0);--rule:light-dark(#dcd1d4,#45363b);--main:light-dark(#74142d,#571022);--soft:light-dark(#f8f0f2,#231a1d);--link:light-dark(#74142d,#f4a9b8);--warn:light-dark(#9a4a00,#ffb571)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Georgia,serif;line-height:1.1;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Onest,system-ui,sans-serif;line-height:1.1;margin:0}
 h1{font-size:clamp(28px,4.5vw,42px);font-weight:600}h2{font-size:22px;margin-bottom:14px}
 label{display:block;font-size:14px;color:var(--dim)}
 input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
 input:not([type=checkbox]),select{width:100%;height:44px;padding:0 10px;margin-top:4px;background:var(--bg);border:1px solid var(--rule);border-radius:4px}
-input[type=checkbox]{width:20px;height:20px;accent-color:#0b5d63;flex:none}
+input[type=checkbox]{width:20px;height:20px;accent-color:#74142d;flex:none}
 button{min-height:44px;padding:0 16px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);cursor:pointer}
-button.p{background:#0b5d63;border-color:#0b5d63;color:#fff;font-weight:600}
+button.p{background:#74142d;border-color:#74142d;color:#fff;font-weight:600}
 :focus-visible{outline:3px solid var(--link);outline-offset:2px}
 .w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
 .n{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1{font-weight:800;letter-spacing:-.02em}h2{font-weight:700;letter-spacing:-.01em}#big{font-weight:800;letter-spacing:-.02em}
+input:not([type=checkbox]),select,button{border-radius:10px}textarea,.txt,#out{border-radius:12px!important}
+.seg button:first-child{border-radius:10px 0 0 10px}.seg button:last-child{border-radius:0 10px 10px 0}
+header a{display:inline-block;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -33,7 +41,7 @@ button.p{background:#0b5d63;border-color:#0b5d63;color:#fff;font-weight:600}
 header{background:var(--main);color:#fff;padding-block:28px}
 header .w{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
 header p{margin:8px 0 0;font-size:15px}
-#big{font:600 clamp(30px,5vw,46px)/1.05 Georgia,serif;white-space:nowrap}
+#big{font:600 clamp(30px,5vw,46px)/1.05 Onest,system-ui,sans-serif;white-space:nowrap}
 </style>
 <header><div class="w">
 <div><p style="margin:0 0 12px"><a href="../" style="color:#fff">Адвокат Живан Ћирић, почетна страна</a> &nbsp; <a href="../kalkulatori/" style="color:#fff">Сви калкулатори</a></p><h1>Калкулатор адвокатске тарифе</h1><p>„Службени гласник РС“, бр. 43/2023 и 56/2025</p></div>
